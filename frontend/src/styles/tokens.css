@@ -1,0 +1,86 @@
+/* Dual-theme design tokens modeled after Excalidraw Dark & Excalidraw Light (context/excalidraw.design.md) */
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-badge: 6px;
+  --radius-control: 8px;
+  --radius-panel: 10px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  /* Semantic entity colors */
+  --node-organization: #818cf8;
+  --node-facility: #22d3ee;
+  --node-material: #fb923c;
+  --node-product: #f472b6;
+  --node-shipment: #facc15;
+  --node-activity: #a78bfa;
+
+  /* Confidence & status colors */
+  --state-verified: #10b981;
+  --state-inferred: #f59e0b;
+  --state-unknown: #ef4444;
+}
+
+/* Excalidraw Dark Canvas (from uploaded Excalidraw UI screenshot) */
+:root[data-theme="dark"] {
+  --bg-canvas: #121212;
+  --bg-surface: #232329;
+  --bg-elevated: #2c2c34;
+  --bg-hover: #363640;
+  --bg-input: #18181d;
+
+  --text-primary: #e3e3e8;
+  --text-secondary: #c2c2cc;
+  --text-muted: #888894;
+
+  --accent-primary: #a8a5ff;
+  --accent-solid: #6965db;
+  --accent-active-bg: #403e6a;
+  --accent-soft: rgba(168, 165, 255, 0.16);
+  --accent-text: #ffffff;
+
+  --border-default: transparent;
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --divider-subtle: rgba(255, 255, 255, 0.06);
+  --halo-toolbar: 0 4px 16px rgba(0, 0, 0, 0.42);
+  --halo-drawer: 0 12px 36px rgba(0, 0, 0, 0.6);
+
+  --graph-node-fill: #1c1c22;
+  --graph-edge-color: #4b4b5c;
+  --graph-label-color: #e3e3e8;
+}
+
+/* Excalidraw Daylight Tokens (from context/excalidraw.design.md) */
+:root[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ececf4;
+  --bg-hover: #e2e2ee;
+  --bg-input: #f7f7fb;
+
+  --text-primary: #1b1b1f;
+  --text-secondary: #3d3d45;
+  --text-muted: #72727e;
+
+  --accent-primary: #6965db;
+  --accent-solid: #6965db;
+  --accent-active-bg: #e0dfff;
+  --accent-soft: rgba(105, 101, 219, 0.14);
+  --accent-text: #ffffff;
+
+  --border-default: transparent;
+  --border-strong: #c8c8d8;
+  --divider-subtle: rgba(27, 27, 31, 0.07);
+  --halo-toolbar: 0 2px 14px rgba(27, 27, 31, 0.09);
+  --halo-drawer: 0 10px 32px rgba(27, 27, 31, 0.14);
+
+  --graph-node-fill: #ffffff;
+  --graph-edge-color: #a1a1b5;
+  --graph-label-color: #1b1b1f;
+}

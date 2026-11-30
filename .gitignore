@@ -1,0 +1,47 @@
+# Environment & secrets (never commit Neo4j credentials)
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI / uv
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / React / Vite / TypeScript
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Large raw reference datasets (keep backend/samples/ tracked)
+data/DataCo/
+data/*.csv
+
+# Logs, OS, and IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# other files
+/context

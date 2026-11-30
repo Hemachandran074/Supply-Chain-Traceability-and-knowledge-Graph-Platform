@@ -1,0 +1,102 @@
+import type {
+  CanonicalGraphResponse,
+  DatasetSummary,
+  TraceResponse,
+  UploadResponse,
+} from "./types";
+
+async function handleJson<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    let message = `Request failed (${res.status})`;
+    try {
+      const payload = await res.json();
+      if (typeof payload?.detail === "string") {
+        message = payload.detail;
+      } else if (payload?.detail?.message) {
+        message = payload.detail.message;
+      }
+    } catch {
+      // keep default HTTP status message
+    }
+    throw new Error(message);
+  }
+  return (await res.json()) as T;
+}
+
+export async function fetchDatasets(): Promise<DatasetSummary[]> {
+  const res = await fetch("/api/datasets");
+  return handleJson<DatasetSummary[]>(res);
+}
+
+export async function fetchGraph(params?: {
+  datasetId?: string | null;
+  nodeTypes?: string[];
+}): Promise<CanonicalGraphResponse> {
+  const url = new URL("/api/graph", window.location.origin);
+  if (params?.datasetId) {
+    url.searchParams.set("dataset_id", params.datasetId);
+  }
+  if (params?.nodeTypes && params.nodeTypes.length > 0) {
+    for (const nt of params.nodeTypes) {
+      url.searchParams.append("node_type", nt);
+    }
+  }
+  const res = await fetch(url.toString());
+  return handleJson<CanonicalGraphResponse>(res);
+}
+
+export async function uploadDataset(params: {
+  file: File;
+  datasetId?: string;
+  replace?: boolean;
+}): Promise<UploadResponse> {
+  const form = new FormData();
+  form.append("file", params.file);
+  if (params.datasetId?.trim()) {
+    form.append("dataset_id", params.datasetId.trim());
+  }
+  form.append("replace", String(params.replace ?? true));
+
+  const res = await fetch("/api/upload", {
+    method: "POST",
+    body: form,
+  });
+  return handleJson<UploadResponse>(res);
+}
+
+export async function seedSampleDataset(
+  sampleName: "laptop_supply_chain.csv" | "ev_battery_supply_chain.csv",
+): Promise<UploadResponse> {
+  const url = new URL("/api/datasets/seed-sample", window.location.origin);
+  url.searchParams.set("sample_name", sampleName);
+  const res = await fetch(url.toString(), { method: "POST" });
+  return handleJson<UploadResponse>(res);
+}
+
+export async function deleteDataset(datasetId: string): Promise<void> {
+  const res = await fetch(`/api/datasets/${encodeURIComponent(datasetId)}`, {
+    method: "DELETE",
+  });
+  await handleJson<unknown>(res);
+}
+
+export async function traceNode(
+  nodeId: string,
+  direction: "upstream" | "downstream" | "both",
+  datasetId?: string | null,
+): Promise<TraceResponse> {
+  const url = new URL(
+    `/api/trace/${encodeURIComponent(nodeId)}`,
+    window.location.origin,
+  );
+  url.searchParams.set("direction", direction);
+  if (datasetId) {
+    url.searchParams.set("dataset_id", datasetId);
+  }
+  const res = await fetch(url.toString());
+  return handleJson<TraceResponse>(res);
+}
+
+export function getTemplateDownloadUrl(): string {
+  return "/api/template";
+}
