@@ -33,6 +33,7 @@ class EdgeType(str, Enum):
     DELIVERED_TO = "DELIVERED_TO"
     SUPPLIES = "SUPPLIES"
     NEXT_STAGE = "NEXT_STAGE"
+    LOCATED_AT = "LOCATED_AT"
 
 
 class ConfidenceLevel(str, Enum):
@@ -46,6 +47,25 @@ class CompletenessStatus(str, Enum):
     PARTIAL = "partial"
     MISSING_LOCATION = "missing_location"
     UNKNOWN_UPSTREAM = "unknown_upstream"
+
+
+class GapType(str, Enum):
+    MISSING_COORDINATES = "missing_coordinates"
+    UNKNOWN_ACTOR = "unknown_actor"
+    MISSING_TIMESTAMP = "missing_timestamp"
+    MISSING_FACILITY = "missing_facility"
+    MISSING_WHAT = "missing_what"
+    UNVERIFIED_PROVENANCE = "unverified_provenance"
+
+
+class DataGapItem(BaseModel):
+    entity_id: str
+    entity_label: str
+    entity_type: NodeType
+    gap_type: GapType
+    severity: str = "warning"
+    missing_dimensions: list[str] = Field(default_factory=list)
+    message: str
 
 
 class Provenance(BaseModel):
@@ -95,6 +115,7 @@ class GraphNode(BaseModel):
     coordinates: Coordinates | None = None
     properties: dict[str, Any] = Field(default_factory=dict)
     provenance: Provenance
+    is_stub: bool = False
 
 
 class GraphEdge(BaseModel):
@@ -122,6 +143,10 @@ class GraphStats(BaseModel):
     activity_type_counts: dict[str, int] = Field(default_factory=dict)
     mapped_facility_count: int = 0
     unmapped_facility_count: int = 0
+    master_count: int = 0
+    event_count: int = 0
+    gap_count: int = 0
+    completeness_score_pct: float = 100.0
 
 
 class CanonicalGraphResponse(BaseModel):
@@ -129,6 +154,7 @@ class CanonicalGraphResponse(BaseModel):
     nodes: list[GraphNode]
     edges: list[GraphEdge]
     stats: GraphStats
+    gaps: list[DataGapItem] = Field(default_factory=list)
 
 
 class ValidationSeverity(str, Enum):

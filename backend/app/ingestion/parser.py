@@ -249,11 +249,20 @@ class DenormalizedSupplyRow(BaseModel):
 
 def _load_dataframe(content: bytes, filename: str) -> pd.DataFrame:
     ext = Path(filename).suffix.lower()
-    buf = io.BytesIO(content)
     if ext == ".csv":
-        df = pd.read_csv(buf, dtype=str, keep_default_na=False, index_col=False)
+        # Strip leading empty/all-comma lines (e.g. sales_orders.csv blank line 1)
+        # and support UTF-8 BOM or latin-1 fallback.
+        try:
+            text = content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = content.decode("latin-1")
+        lines = text.splitlines()
+        while lines and not lines[0].replace(",", "").strip():
+            lines.pop(0)
+        cleaned_buf = io.StringIO("\n".join(lines))
+        df = pd.read_csv(cleaned_buf, dtype=str, keep_default_na=False, index_col=False)
     elif ext in {".xlsx", ".xls"}:
-        df = pd.read_excel(buf, dtype=str, keep_default_na=False)
+        df = pd.read_excel(io.BytesIO(content), dtype=str, keep_default_na=False)
     else:
         raise ValueError(f"Unsupported file extension '{ext}'. Upload a .csv or .xlsx file.")
     df.columns = [re.sub(r"[\s\-]+", "_", str(c).strip().lower()) for c in df.columns]
@@ -269,6 +278,14 @@ def _merge_node(
     if existing is None:
         node_map[node.id] = node
         return node
+
+    # A full/master record replaces a stub reference while keeping provenance clean
+    if existing.is_stub and not node.is_stub:
+        node_map[node.id] = node
+        return node
+
+    if not existing.is_stub and node.is_stub:
+        return existing
 
     if existing.coordinates is None and node.coordinates is not None:
         existing.coordinates = node.coordinates

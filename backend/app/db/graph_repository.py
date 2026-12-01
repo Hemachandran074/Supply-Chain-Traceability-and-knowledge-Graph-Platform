@@ -12,8 +12,10 @@ from app.domain.models import (
     CompletenessStatus,
     ConfidenceLevel,
     Coordinates,
+    DataGapItem,
     DatasetSummary,
     EdgeType,
+    GapType,
     GraphEdge,
     GraphNode,
     GraphStats,
@@ -100,6 +102,148 @@ def _record_to_edge(record: dict[str, Any]) -> GraphEdge:
     )
 
 
+def _analyze_gaps(
+    nodes: list[GraphNode], edges: list[GraphEdge]
+) -> tuple[list[DataGapItem], int, int, float]:
+    """Identify missing GS1 dimensions, unmapped facilities, and unverified entities."""
+    gaps: list[DataGapItem] = []
+    edges_by_source: dict[str, list[GraphEdge]] = {}
+    for edge in edges:
+        edges_by_source.setdefault(edge.source_id, []).append(edge)
+
+    master_types = {
+        NodeType.ORGANIZATION,
+        NodeType.FACILITY,
+        NodeType.MATERIAL,
+        NodeType.PRODUCT,
+    }
+    master_count = 0
+    event_count = 0
+
+    for node in nodes:
+        if node.node_type in master_types:
+            master_count += 1
+        else:
+            event_count += 1
+
+        if node.node_type == NodeType.FACILITY and node.coordinates is None:
+            gaps.append(
+                DataGapItem(
+                    entity_id=node.id,
+                    entity_label=node.label,
+                    entity_type=node.node_type,
+                    gap_type=GapType.MISSING_COORDINATES,
+                    severity="warning",
+                    missing_dimensions=["where"],
+                    message=f"Facility '{node.label}' has no geographic coordinates.",
+                )
+            )
+
+        if node.node_type == NodeType.ORGANIZATION and (
+            node.label.lower().startswith("unknown")
+            or node.provenance.confidence == ConfidenceLevel.UNKNOWN
+        ):
+            gaps.append(
+                DataGapItem(
+                    entity_id=node.id,
+                    entity_label=node.label,
+                    entity_type=node.node_type,
+                    gap_type=GapType.UNKNOWN_ACTOR,
+                    severity="warning",
+                    missing_dimensions=["who"],
+                    message=f"Organization '{node.label}' is unverified or unknown.",
+                )
+            )
+
+        if node.node_type == NodeType.ACTIVITY_EVENT:
+            out_edges = edges_by_source.get(node.id, [])
+            in_edges_exist = any(e.target_id == node.id and e.edge_type == EdgeType.FED_INTO for e in edges)
+            missing_dims: list[str] = []
+
+            if not node.properties.get("timestamp"):
+                missing_dims.append("when")
+                gaps.append(
+                    DataGapItem(
+                        entity_id=node.id,
+                        entity_label=node.label,
+                        entity_type=node.node_type,
+                        gap_type=GapType.MISSING_TIMESTAMP,
+                        severity="info",
+                        missing_dimensions=["when"],
+                        message=f"Event '{node.label}' is missing a 'when' timestamp.",
+                    )
+                )
+
+            if not any(e.edge_type == EdgeType.OCCURRED_AT for e in out_edges):
+                missing_dims.append("where")
+                gaps.append(
+                    DataGapItem(
+                        entity_id=node.id,
+                        entity_label=node.label,
+                        entity_type=node.node_type,
+                        gap_type=GapType.MISSING_FACILITY,
+                        severity="warning",
+                        missing_dimensions=["where"],
+                        message=f"Event '{node.label}' is missing a 'where' facility location.",
+                    )
+                )
+
+            if not any(e.edge_type == EdgeType.PERFORMED_BY for e in out_edges):
+                missing_dims.append("who")
+                gaps.append(
+                    DataGapItem(
+                        entity_id=node.id,
+                        entity_label=node.label,
+                        entity_type=node.node_type,
+                        gap_type=GapType.UNKNOWN_ACTOR,
+                        severity="warning",
+                        missing_dimensions=["who"],
+                        message=f"Event '{node.label}' is missing a 'who' performing organization.",
+                    )
+                )
+
+            has_what = in_edges_exist or any(
+                e.edge_type in {EdgeType.PRODUCES, EdgeType.USES_SHIPMENT} for e in out_edges
+            )
+            if not has_what:
+                missing_dims.append("what")
+                gaps.append(
+                    DataGapItem(
+                        entity_id=node.id,
+                        entity_label=node.label,
+                        entity_type=node.node_type,
+                        gap_type=GapType.MISSING_WHAT,
+                        severity="warning",
+                        missing_dimensions=["what"],
+                        message=f"Event '{node.label}' has no linked 'what' material, product, or shipment.",
+                    )
+                )
+
+        if (
+            node.provenance.confidence == ConfidenceLevel.UNKNOWN
+            and node.node_type not in {NodeType.FACILITY, NodeType.ORGANIZATION}
+        ):
+            gaps.append(
+                DataGapItem(
+                    entity_id=node.id,
+                    entity_label=node.label,
+                    entity_type=node.node_type,
+                    gap_type=GapType.UNVERIFIED_PROVENANCE,
+                    severity="info",
+                    missing_dimensions=[],
+                    message=f"{node.node_type.value} '{node.label}' has unverified provenance.",
+                )
+            )
+
+    if not nodes:
+        score = 100.0
+    else:
+        gapped_entities = {g.entity_id for g in gaps}
+        score = round(((len(nodes) - len(gapped_entities)) / len(nodes)) * 100.0, 1)
+
+    return gaps, master_count, event_count, max(0.0, score)
+
+
 class GraphRepository:
     """Canonical Neo4j persistence and traceability query repository."""
 
@@ -166,6 +310,7 @@ class GraphRepository:
                 "completeness": node.provenance.completeness.value,
                 "notes": node.provenance.notes,
                 "updated_at": node.provenance.updated_at.isoformat(),
+                "is_stub": node.is_stub,
             }
             nodes_by_type.setdefault(node.node_type, []).append(payload)
 
@@ -193,33 +338,69 @@ class GraphRepository:
             edges_upserted = 0
             for node_type, rows in nodes_by_type.items():
                 label = node_type.value
-                res = session.run(
-                    f"""
-                    UNWIND $rows AS row
-                    MERGE (n:{label} {{id: row.id}})
-                    SET n.label = row.label,
-                        n.node_type = row.node_type,
-                        n.activity_type = coalesce(row.activity_type, n.activity_type),
-                        n.latitude = coalesce(row.latitude, n.latitude),
-                        n.longitude = coalesce(row.longitude, n.longitude),
-                        n.properties_json = row.properties_json,
-                        n.dataset_id = row.dataset_id,
-                        n.dataset_ids = CASE
-                            WHEN n.dataset_ids IS NULL THEN [row.dataset_id]
-                            WHEN NOT row.dataset_id IN n.dataset_ids THEN n.dataset_ids + row.dataset_id
-                            ELSE n.dataset_ids
-                        END,
-                        n.source = coalesce(row.source, n.source),
-                        n.source_row = coalesce(row.source_row, n.source_row),
-                        n.confidence = row.confidence,
-                        n.completeness = row.completeness,
-                        n.notes = coalesce(row.notes, n.notes),
-                        n.updated_at = row.updated_at
-                    RETURN count(n) AS count
-                    """,
-                    rows=rows,
-                ).single()
-                nodes_upserted += int(res["count"]) if res else 0
+                full_rows = [r for r in rows if not r.get("is_stub")]
+                stub_rows = [r for r in rows if r.get("is_stub")]
+
+                if full_rows:
+                    res = session.run(
+                        f"""
+                        UNWIND $rows AS row
+                        MERGE (n:{label} {{id: row.id}})
+                        SET n.label = row.label,
+                            n.node_type = row.node_type,
+                            n.activity_type = coalesce(row.activity_type, n.activity_type),
+                            n.latitude = coalesce(row.latitude, n.latitude),
+                            n.longitude = coalesce(row.longitude, n.longitude),
+                            n.properties_json = row.properties_json,
+                            n.dataset_id = row.dataset_id,
+                            n.dataset_ids = CASE
+                                WHEN n.dataset_ids IS NULL THEN [row.dataset_id]
+                                WHEN NOT row.dataset_id IN n.dataset_ids THEN n.dataset_ids + row.dataset_id
+                                ELSE n.dataset_ids
+                            END,
+                            n.source = coalesce(row.source, n.source),
+                            n.source_row = coalesce(row.source_row, n.source_row),
+                            n.confidence = row.confidence,
+                            n.completeness = row.completeness,
+                            n.notes = coalesce(row.notes, n.notes),
+                            n.updated_at = row.updated_at
+                        RETURN count(n) AS count
+                        """,
+                        rows=full_rows,
+                    ).single()
+                    nodes_upserted += int(res["count"]) if res else 0
+
+                if stub_rows:
+                    res = session.run(
+                        f"""
+                        UNWIND $rows AS row
+                        MERGE (n:{label} {{id: row.id}})
+                        ON CREATE SET
+                            n.label = row.label,
+                            n.node_type = row.node_type,
+                            n.activity_type = row.activity_type,
+                            n.latitude = row.latitude,
+                            n.longitude = row.longitude,
+                            n.properties_json = row.properties_json,
+                            n.dataset_id = row.dataset_id,
+                            n.dataset_ids = [row.dataset_id],
+                            n.source = row.source,
+                            n.source_row = row.source_row,
+                            n.confidence = row.confidence,
+                            n.completeness = row.completeness,
+                            n.notes = row.notes,
+                            n.updated_at = row.updated_at
+                        ON MATCH SET
+                            n.dataset_ids = CASE
+                                WHEN n.dataset_ids IS NULL THEN [row.dataset_id]
+                                WHEN NOT row.dataset_id IN n.dataset_ids THEN n.dataset_ids + row.dataset_id
+                                ELSE n.dataset_ids
+                            END
+                        RETURN count(n) AS count
+                        """,
+                        rows=stub_rows,
+                    ).single()
+                    nodes_upserted += int(res["count"]) if res else 0
 
             for edge_type, rows in edges_by_type.items():
                 rel = edge_type.value
@@ -374,6 +555,7 @@ class GraphRepository:
         unmapped_facs = sum(
             1 for n in nodes if n.node_type == NodeType.FACILITY and n.coordinates is None
         )
+        gaps, master_count, event_count, completeness_pct = _analyze_gaps(nodes, edges)
 
         return CanonicalGraphResponse(
             dataset_id=dataset_id,
@@ -386,7 +568,12 @@ class GraphRepository:
                 activity_type_counts=activity_type_counts,
                 mapped_facility_count=mapped_facs,
                 unmapped_facility_count=unmapped_facs,
+                master_count=master_count,
+                event_count=event_count,
+                gap_count=len(gaps),
+                completeness_score_pct=completeness_pct,
             ),
+            gaps=gaps,
         )
 
     def trace_node(

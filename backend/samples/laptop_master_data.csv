@@ -1,0 +1,23 @@
+entity_type,entity_id,name,role_or_type,tier,category,brand,sku,city,country,latitude,longitude,parent_org_name,source,confidence,completeness,notes
+Organization,,Unknown Tier-3 Mining Co,Raw Material Supplier,Tier 3,,,, ,DR Congo,,,,tier3_registry.csv,unknown,unknown_upstream,Tier-3 upstream supplier identity unverified
+Organization,,LG Energy Solution,Tier-1 Supplier,Tier 1,,,,Nanjing,China,,,,supplier_master.csv,verified,complete,Battery cell manufacturer
+Organization,,BOE Technology Group,Tier-1 Supplier,Tier 1,,,,Hefei,China,,,,supplier_master.csv,verified,complete,Display panel supplier
+Organization,,Quanta Computer,Tier-1 Supplier,Tier 1,,,,Chongqing,China,,,,supplier_master.csv,verified,complete,Mainboard ODM
+Organization,,LCFC (Lenovo Hefei),OEM Manufacturer,OEM,,,,Hefei,China,,,,oem_master.csv,verified,complete,Primary laptop assembly OEM
+Organization,,DHL Global Forwarding,Logistics Carrier,Logistics,,,,Frankfurt,Germany,,,,carrier_master.csv,verified,complete,International air freight carrier
+Organization,,CampusTech Retail Store,Retailer,Retail,,,,Munich,Germany,,,,retail_master.csv,verified,complete,Authorized university partner
+Organization,,Student End Buyer (TUM Munich),End Client,End Client,,,,Munich,Germany,,,,order_master.csv,verified,complete,Final consumer
+Facility,,Tier-3 Cobalt Refinery,Refinery,,,,,,DR Congo,,,,tier3_registry.csv,unknown,missing_location,Coordinates unavailable in supplier disclosure
+Facility,,LG Nanjing Battery Plant,Factory,,,,,Nanjing,China,32.0603,118.7969,LG Energy Solution,facility_master.csv,verified,complete,Automated cell manufacturing site
+Facility,,BOE Hefei Gen-10.5 Fab,Factory,,,,,Hefei,China,31.8206,117.2272,BOE Technology Group,facility_master.csv,verified,complete,LCD display fab
+Facility,,Quanta Chongqing Plant,Factory,,,,,Chongqing,China,29.563,106.5516,Quanta Computer,facility_master.csv,verified,complete,SMT motherboard line
+Facility,,LCFC Hefei Assembly Plant,Factory,,,,,Hefei,China,31.768,117.284,LCFC (Lenovo Hefei),facility_master.csv,verified,complete,Final laptop assembly facility
+Facility,,Shanghai Pudong Bonded Hub,Warehouse,,,,,Shanghai,China,31.1443,121.8083,,facility_master.csv,verified,complete,Export bonded warehouse
+Facility,,Frankfurt Cargo City Hub,Port,,,,,Frankfurt,Germany,50.0379,8.5622,,facility_master.csv,verified,complete,EU air cargo import hub
+Facility,,CampusTech Munich Store,Retail Store,,,,,Munich,Germany,48.1351,11.582,CampusTech Retail Store,facility_master.csv,verified,complete,Retail pickup and distribution point
+Facility,,Munich Student Residence,Client Location,,,,,Munich,Germany,48.1497,11.5679,Student End Buyer (TUM Munich),facility_master.csv,verified,complete,Final delivery address
+Material,,Refined Battery Cathode,,Tier 2,Battery Precursor,,,,,,,Unknown Tier-3 Mining Co,bom_master.csv,inferred,partial,Cathode precursor linked to unverified refinery
+Material,,57Wh Li-Ion Battery Pack,,Tier 1,Battery,,,,,,,LG Energy Solution,bom_master.csv,verified,complete,Battery sub-assembly
+Material,,14-inch IPS LCD Panel,,Tier 1,Display,,,,,,,BOE Technology Group,bom_master.csv,verified,complete,Laptop display module
+Material,,X1 Carbon Mainboard,,Tier 1,Motherboard,,,,,,,Quanta Computer,bom_master.csv,verified,complete,System mainboard
+Product,,Lenovo ThinkPad X1 Carbon,Finished Good,,Laptop,Lenovo,TP-X1C-G12,,,,,LCFC (Lenovo Hefei),product_master.csv,verified,complete,Finished commercial laptop SKU
