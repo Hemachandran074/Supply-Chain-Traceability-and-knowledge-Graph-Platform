@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  AlertTriangle,
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
@@ -16,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import type {
+  DataGapItem,
   GraphEdge,
   GraphNode,
   NodeType,
@@ -28,6 +30,7 @@ interface InspectorDrawerProps {
   selected: SelectedEntity;
   nodes: GraphNode[];
   edges: GraphEdge[];
+  gaps: DataGapItem[];
   trace: TraceResponse | null;
   traceLoading: boolean;
   mapOpen: boolean;
@@ -66,6 +69,7 @@ export function InspectorDrawer({
   selected,
   nodes,
   edges,
+  gaps,
   trace,
   traceLoading,
   mapOpen,
@@ -184,6 +188,66 @@ export function InspectorDrawer({
               <span className="pill-badge pill-unknown">Unmapped</span>
             )}
         </div>
+
+        {/* Detected Missing Data / GS1 Gaps for selected node */}
+        {selected.kind === "node" &&
+          gaps.filter((g) => g.entity_id === selected.node.id).length > 0 && (
+            <div className="section-card">
+              <div className="section-label">
+                <span>Detected Data Gaps</span>
+                <AlertTriangle size={12} color="var(--state-inferred)" />
+              </div>
+              {gaps
+                .filter((g) => g.entity_id === selected.node.id)
+                .map((gap, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      fontSize: 11.5,
+                      color: "var(--state-inferred)",
+                      marginBottom: 4,
+                    }}
+                  >
+                    • {gap.message}
+                  </div>
+                ))}
+            </div>
+          )}
+
+        {/* GS1 Context Summary for ActivityEvent nodes */}
+        {selected.kind === "node" && selected.node.node_type === "ActivityEvent" && (
+          <div className="section-card">
+            <div className="section-label">
+              <span>GS1 Event Dimensions</span>
+            </div>
+            <div className="prop-row">
+              <span className="prop-key">Why (Activity)</span>
+              <span className="prop-val">
+                {selected.node.activity_type ?? "Missing"}
+              </span>
+            </div>
+            <div className="prop-row">
+              <span className="prop-key">When</span>
+              <span className="prop-val">
+                {String(selected.node.properties.timestamp ?? "Missing timestamp")}
+              </span>
+            </div>
+            <div className="prop-row">
+              <span className="prop-key">Where</span>
+              <span className="prop-val">
+                {connections.find((c) => c.edge.edge_type === "OCCURRED_AT")?.peer
+                  ?.label ?? "Missing facility"}
+              </span>
+            </div>
+            <div className="prop-row">
+              <span className="prop-key">Who</span>
+              <span className="prop-val">
+                {connections.find((c) => c.edge.edge_type === "PERFORMED_BY")?.peer
+                  ?.label ?? "Missing organization"}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Technical Identifier & Source */}
         <div className="section-card">

@@ -35,41 +35,45 @@ interface GraphCanvasProps {
   onZoomChange?: (zoomPercent: number) => void;
 }
 
-function buildLayoutOptions(name: GraphLayoutName): LayoutOptions {
+function buildLayoutOptions(
+  name: GraphLayoutName,
+  nodeCount: number,
+): LayoutOptions {
+  const animate = nodeCount <= 200;
   if (name === "dagre-lr" || name === "dagre-tb") {
     return {
       name: "dagre",
       rankDir: name === "dagre-lr" ? "LR" : "TB",
-      nodeSep: 88,
-      rankSep: 165,
-      edgeSep: 36,
+      nodeSep: nodeCount > 200 ? 45 : 88,
+      rankSep: nodeCount > 200 ? 90 : 165,
+      edgeSep: 32,
       ranker: "network-simplex",
-      padding: 80,
-      animate: true,
-      animationDuration: 320,
+      padding: 60,
+      animate,
+      animationDuration: animate ? 300 : 0,
     } as unknown as LayoutOptions;
   }
   if (name === "concentric") {
     return {
       name: "concentric",
-      minNodeSpacing: 115,
-      padding: 80,
-      animate: true,
-      animationDuration: 320,
+      minNodeSpacing: nodeCount > 200 ? 60 : 115,
+      padding: 60,
+      animate,
+      animationDuration: animate ? 300 : 0,
     };
   }
   return {
     name: "cose",
-    idealEdgeLength: 220,
-    nodeRepulsion: 34000,
-    nodeOverlap: 48,
-    componentSpacing: 140,
+    idealEdgeLength: nodeCount > 200 ? 120 : 220,
+    nodeRepulsion: nodeCount > 200 ? 14000 : 34000,
+    nodeOverlap: 40,
+    componentSpacing: 100,
     edgeElasticity: 120,
-    gravity: 0.22,
-    numIter: 1200,
-    padding: 80,
-    animate: true,
-    animationDuration: 360,
+    gravity: 0.25,
+    numIter: nodeCount > 200 ? 400 : 1200,
+    padding: 60,
+    animate,
+    animationDuration: animate ? 320 : 0,
   } as LayoutOptions;
 }
 
@@ -119,7 +123,9 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
       runLayout: (override) => {
         const cy = cyRef.current;
         if (!cy || cy.nodes().length === 0) return;
-        cy.layout(buildLayoutOptions(override ?? layoutName)).run();
+        cy.layout(
+          buildLayoutOptions(override ?? layoutName, cy.nodes().length),
+        ).run();
       },
       focusNode: (nodeId: string) => {
         const cy = cyRef.current;
@@ -347,7 +353,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
       });
 
       if (nodes.length > 0) {
-        const layout = cy.layout(buildLayoutOptions(layoutName));
+        const layout = cy.layout(buildLayoutOptions(layoutName, nodes.length));
         layout.one("layoutstop", () => {
           onZoomChange?.(Math.round(cy.zoom() * 100));
         });

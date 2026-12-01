@@ -64,8 +64,40 @@ export async function uploadDataset(params: {
   return handleJson<UploadResponse>(res);
 }
 
+export async function uploadLinkedDatasets(params: {
+  masterFiles?: File[];
+  eventFiles?: File[];
+  datasetId?: string;
+  replace?: boolean;
+  maxEventRows?: number;
+}): Promise<UploadResponse> {
+  const form = new FormData();
+  for (const mf of params.masterFiles ?? []) {
+    form.append("master_files", mf);
+  }
+  for (const ef of params.eventFiles ?? []) {
+    form.append("event_files", ef);
+  }
+  if (params.datasetId?.trim()) {
+    form.append("dataset_id", params.datasetId.trim());
+  }
+  form.append("replace", String(params.replace ?? true));
+  if (params.maxEventRows) {
+    form.append("max_event_rows", String(params.maxEventRows));
+  }
+
+  const res = await fetch("/api/upload/linked", {
+    method: "POST",
+    body: form,
+  });
+  return handleJson<UploadResponse>(res);
+}
+
 export async function seedSampleDataset(
-  sampleName: "laptop_supply_chain.csv" | "ev_battery_supply_chain.csv",
+  sampleName:
+    | "laptop_supply_chain.csv"
+    | "ev_battery_supply_chain.csv"
+    | "laptop_gs1_linked",
 ): Promise<UploadResponse> {
   const url = new URL("/api/datasets/seed-sample", window.location.origin);
   url.searchParams.set("sample_name", sampleName);
@@ -97,6 +129,8 @@ export async function traceNode(
   return handleJson<TraceResponse>(res);
 }
 
-export function getTemplateDownloadUrl(): string {
-  return "/api/template";
+export function getTemplateDownloadUrl(
+  kind: "combined" | "master" | "event" = "combined",
+): string {
+  return `/api/template?kind=${kind}`;
 }

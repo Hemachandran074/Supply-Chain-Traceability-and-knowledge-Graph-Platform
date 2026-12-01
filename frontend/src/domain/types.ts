@@ -72,6 +72,16 @@ export interface GraphEdge {
   provenance: Provenance;
 }
 
+export interface DataGapItem {
+  entity_id: string;
+  entity_label: string;
+  entity_type: NodeType;
+  gap_type: string;
+  severity: "warning" | "info";
+  missing_dimensions: string[];
+  message: string;
+}
+
 export interface GraphStats {
   node_count: number;
   edge_count: number;
@@ -79,6 +89,10 @@ export interface GraphStats {
   activity_type_counts: Record<string, number>;
   mapped_facility_count: number;
   unmapped_facility_count: number;
+  master_count: number;
+  event_count: number;
+  gap_count: number;
+  completeness_score_pct: number;
 }
 
 export interface CanonicalGraphResponse {
@@ -86,6 +100,7 @@ export interface CanonicalGraphResponse {
   nodes: GraphNode[];
   edges: GraphEdge[];
   stats: GraphStats;
+  gaps: DataGapItem[];
 }
 
 export interface DatasetSummary {

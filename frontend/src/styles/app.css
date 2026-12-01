@@ -767,3 +767,79 @@ body,
   align-items: center;
   gap: 8px;
 }
+
+/* Stage 5: Borderless Left-Side Traceability & Data Gaps Audit Panel */
+.audit-overlay-panel {
+  position: absolute;
+  top: 64px;
+  left: 16px;
+  bottom: 62px;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: none;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--halo-drawer);
+  overflow: hidden;
+  animation: slideInLeft 0.18s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.audit-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border-bottom: 1px solid var(--divider-subtle);
+}
+
+.audit-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+}
+
+.audit-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.audit-kpi-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.gs1-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.gs1-mini-grid strong {
+  color: var(--text-muted);
+  font-weight: 600;
+}

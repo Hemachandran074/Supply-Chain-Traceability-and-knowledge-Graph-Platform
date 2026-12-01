@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Upload } from "lucide-react";
 import {
+  deleteDataset,
   fetchDatasets,
   fetchGraph,
   seedSampleDataset,
@@ -24,6 +25,7 @@ import { InspectorDrawer } from "./components/InspectorDrawer";
 import { UploadModal } from "./components/UploadModal";
 import { CanvasControls } from "./components/LegendBar";
 import { MapOverlayPanel } from "./map/MapOverlayPanel";
+import { AuditPanel } from "./components/AuditPanel";
 
 export function App() {
   const graphRef = useRef<GraphCanvasHandle | null>(null);
@@ -35,6 +37,7 @@ export function App() {
 
   const [mapOpen, setMapOpen] = useState(false);
   const [mapExpanded, setMapExpanded] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
 
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
   const [activeDatasetId, setActiveDatasetId] = useState<string | null>(null);
@@ -162,11 +165,26 @@ export function App() {
     await loadWorkspace(res.dataset_id);
   };
 
+  const handleDeleteDataset = async (datasetId: string) => {
+    if (!window.confirm(`Delete dataset '${datasetId}' from Neo4j?`)) return;
+    setSelected(null);
+    setTrace(null);
+    setLoading(true);
+    setError(null);
+    try {
+      await deleteDataset(datasetId);
+      await loadWorkspace(undefined);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete dataset");
+      setLoading(false);
+    }
+  };
+
   const handleQuickSeed = async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await seedSampleDataset("laptop_supply_chain.csv");
+      const res = await seedSampleDataset("laptop_gs1_linked");
       await loadWorkspace(res.dataset_id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to seed sample");
@@ -175,6 +193,7 @@ export function App() {
   };
 
   const isEmpty = !loading && (graphData?.nodes.length ?? 0) === 0;
+  const gaps = graphData?.gaps ?? [];
 
   return (
     <div className="app-shell">
@@ -182,6 +201,7 @@ export function App() {
         datasets={datasets}
         activeDatasetId={activeDatasetId}
         onSelectDataset={(id) => void handleSelectDataset(id)}
+        onDeleteDataset={(id) => void handleDeleteDataset(id)}
         onOpenUpload={() => setUploadOpen(true)}
         activeNodeTypes={activeNodeTypes}
         onToggleNodeType={handleToggleNodeType}
@@ -195,6 +215,9 @@ export function App() {
         onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
         nodeCount={visibleGraph.nodes.length}
         edgeCount={visibleGraph.edges.length}
+        gapCount={gaps.length}
+        auditOpen={auditOpen}
+        onToggleAudit={() => setAuditOpen((v) => !v)}
         mapOpen={mapOpen}
         onToggleMap={() => setMapOpen((v) => !v)}
       />
@@ -221,8 +244,8 @@ export function App() {
               <Upload size={28} color="var(--accent-primary)" />
               <h2>No Supply Chain Data Loaded</h2>
               <p>
-                Upload a denormalized CSV or Excel file to build a supply-chain
-                knowledge graph, or load the sample dataset to explore right away.
+                Upload linked Master Data + GS1 Event Data (CSV/Excel) or load
+                the sample dataset to trace entities and audit missing gaps.
               </p>
               <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
                 <button
@@ -230,14 +253,14 @@ export function App() {
                   className="btn btn-primary"
                   onClick={() => setUploadOpen(true)}
                 >
-                  Upload CSV / Excel
+                  Upload Datasets
                 </button>
                 <button
                   type="button"
                   className="btn btn-surface"
                   onClick={() => void handleQuickSeed()}
                 >
-                  Load Laptop Sample
+                  Load GS1 Sample
                 </button>
               </div>
             </div>
@@ -262,6 +285,18 @@ export function App() {
         />
       )}
 
+      {/* Left-side Floating GS1 Traceability & Missing Data Gaps Panel */}
+      {auditOpen && (
+        <AuditPanel
+          nodes={visibleGraph.nodes}
+          edges={visibleGraph.edges}
+          stats={graphData?.stats ?? null}
+          gaps={gaps}
+          onClose={() => setAuditOpen(false)}
+          onSelectNode={handleJumpToNode}
+        />
+      )}
+
       {/* Floating right-side Map Overlay Panel when Map button is clicked */}
       {mapOpen && (
         <MapOverlayPanel
@@ -283,6 +318,7 @@ export function App() {
           selected={selected}
           nodes={visibleGraph.nodes}
           edges={visibleGraph.edges}
+          gaps={gaps}
           trace={trace}
           traceLoading={traceLoading}
           mapOpen={mapOpen}

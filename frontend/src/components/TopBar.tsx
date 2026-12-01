@@ -1,9 +1,11 @@
 import {
+  AlertTriangle,
   Map as MapIcon,
   Moon,
   Search,
   Sun,
   Tag,
+  Trash2,
   Upload,
 } from "lucide-react";
 import type {
@@ -18,6 +20,7 @@ interface TopBarProps {
   datasets: DatasetSummary[];
   activeDatasetId: string | null;
   onSelectDataset: (datasetId: string | null) => void;
+  onDeleteDataset: (datasetId: string) => void;
   onOpenUpload: () => void;
   activeNodeTypes: Set<NodeType>;
   onToggleNodeType: (nodeType: NodeType) => void;
@@ -31,6 +34,9 @@ interface TopBarProps {
   onToggleTheme: () => void;
   nodeCount: number;
   edgeCount: number;
+  gapCount: number;
+  auditOpen: boolean;
+  onToggleAudit: () => void;
   mapOpen: boolean;
   onToggleMap: () => void;
 }
@@ -39,6 +45,7 @@ export function TopBar({
   datasets,
   activeDatasetId,
   onSelectDataset,
+  onDeleteDataset,
   onOpenUpload,
   activeNodeTypes,
   onToggleNodeType,
@@ -52,6 +59,9 @@ export function TopBar({
   onToggleTheme,
   nodeCount,
   edgeCount,
+  gapCount,
+  auditOpen,
+  onToggleAudit,
   mapOpen,
   onToggleMap,
 }: TopBarProps) {
@@ -82,6 +92,19 @@ export function TopBar({
             </option>
           ))}
         </select>
+
+        {activeDatasetId && (
+          <button
+            type="button"
+            className="btn btn-icon"
+            onClick={() => onDeleteDataset(activeDatasetId)}
+            title={`Delete dataset '${activeDatasetId}' from Neo4j`}
+            aria-label={`Delete dataset ${activeDatasetId}`}
+            style={{ color: "var(--state-unknown)" }}
+          >
+            <Trash2 size={14} />
+          </button>
+        )}
       </div>
 
       {/* Top-Center: Excalidraw-inspired compact floating toolbar + subtle helper hint */}
@@ -167,7 +190,7 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Top-Right: Theme + Map Overlay Toggle */}
+      {/* Top-Right: Theme + Gaps Audit + Map Overlay Toggle */}
       <div className="floating-pill">
         <button
           type="button"
@@ -177,6 +200,20 @@ export function TopBar({
           aria-label="Toggle theme"
         >
           {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+        </button>
+
+        <button
+          type="button"
+          className={`btn ${auditOpen ? "active" : "btn-surface"}`}
+          onClick={onToggleAudit}
+          title="View GS1 Event Matrix & Missing Data Gaps"
+          aria-label="Toggle Data Gaps & GS1 Audit"
+        >
+          <AlertTriangle
+            size={13}
+            color={gapCount > 0 ? "var(--state-inferred)" : "var(--state-verified)"}
+          />
+          <span>{gapCount > 0 ? `${gapCount} Gaps` : "Audit"}</span>
         </button>
 
         <button
