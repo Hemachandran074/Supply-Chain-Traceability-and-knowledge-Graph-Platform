@@ -26,15 +26,21 @@ def test_parse_linked_gs1_master_and_event_data_preserves_master_metadata() -> N
     )
     merged = merge_parsed_bundles(master_bundle, event_bundle, "gs1-test")
 
-    # Master facility coordinates must NOT be overwritten by event stub references
-    boe_fab = next(n for n in merged.nodes if n.id == "fac:boe-hefei-gen-10-5-fab")
-    assert boe_fab.coordinates is not None
-    assert abs(boe_fab.coordinates.latitude - 31.8206) < 0.001
-    assert boe_fab.is_stub is False
+    # Single-owner location metadata folds cleanly onto BOE Technology Group without overwriting Master coordinates
+    boe_org = next(n for n in merged.nodes if n.id == "org:boe-technology-group")
+    assert boe_org.coordinates is not None
+    assert abs(boe_org.coordinates.latitude - 31.8206) < 0.001
+    assert boe_org.properties.get("location_name") == "BOE Hefei Gen-10.5 Fab"
+    assert not any(n.id == "fac:boe-hefei-gen-10-5-fab" for n in merged.nodes)
 
-    # Missing coordinates on Tier-3 refinery preserved explicitly
-    refinery = next(n for n in merged.nodes if n.id == "fac:tier-3-cobalt-refinery")
-    assert refinery.coordinates is None
+    # Hub facilities with shipment routes remain separate Facility nodes
+    pudong = next(n for n in merged.nodes if n.id == "fac:shanghai-pudong-bonded-hub")
+    assert pudong.coordinates is not None
+
+    # Missing coordinates on Tier-3 refinery preserved on Unknown Tier-3 Mining Co
+    mining_org = next(n for n in merged.nodes if n.id == "org:unknown-tier-3-mining-co")
+    assert mining_org.coordinates is None
+    assert mining_org.properties.get("location_name") == "Tier-3 Cobalt Refinery"
 
     # Event gs1-06 omitted who_organization -> still ingested with missing_dimensions
     wms_evt = next(n for n in merged.nodes if n.id == "evt:gs1-06")
@@ -137,6 +143,8 @@ def test_relational_supply_chain_dataset_files_ingest_cleanly() -> None:
         assert resp.status_code == 200, resp.text
         payload = resp.json()
         assert payload["nodes_upserted"] >= 800
+        # Customer locations are attributes on Customer Organizations (no duplicate fac:cust* nodes)
+        assert not any(n["id"].startswith("fac:cust") for n in payload["graph"]["nodes"])
         assert payload["graph"]["stats"]["mapped_facility_count"] > 0
         assert payload["graph"]["stats"]["event_count"] > 0
         assert payload["graph"]["stats"]["gap_count"] > 0

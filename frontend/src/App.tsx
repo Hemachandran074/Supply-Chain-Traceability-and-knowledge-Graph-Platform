@@ -18,7 +18,6 @@ import type {
   TraceResponse,
   UploadResponse,
 } from "./domain/types";
-import { ALL_NODE_TYPES } from "./domain/types";
 import { GraphCanvas, type GraphCanvasHandle } from "./graph/GraphCanvas";
 import { TopBar } from "./components/TopBar";
 import { InspectorDrawer } from "./components/InspectorDrawer";
@@ -43,8 +42,8 @@ export function App() {
   const [activeDatasetId, setActiveDatasetId] = useState<string | null>(null);
   const [graphData, setGraphData] = useState<CanonicalGraphResponse | null>(null);
 
-  const [activeNodeTypes, setActiveNodeTypes] = useState<Set<NodeType>>(
-    () => new Set(ALL_NODE_TYPES),
+  const [highlightedNodeTypes, setHighlightedNodeTypes] = useState<Set<NodeType>>(
+    () => new Set(),
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [selected, setSelected] = useState<SelectedEntity | null>(null);
@@ -106,10 +105,10 @@ export function App() {
   };
 
   const handleToggleNodeType = (nt: NodeType) => {
-    setActiveNodeTypes((prev) => {
+    setHighlightedNodeTypes((prev) => {
       const next = new Set(prev);
       if (next.has(nt)) {
-        if (next.size > 1) next.delete(nt);
+        next.delete(nt);
       } else {
         next.add(nt);
       }
@@ -121,15 +120,8 @@ export function App() {
     if (!graphData) {
       return { nodes: [], edges: [] };
     }
-    const visibleNodes = graphData.nodes.filter((n) =>
-      activeNodeTypes.has(n.node_type),
-    );
-    const visibleIds = new Set(visibleNodes.map((n) => n.id));
-    const visibleEdges = graphData.edges.filter(
-      (e) => visibleIds.has(e.source_id) && visibleIds.has(e.target_id),
-    );
-    return { nodes: visibleNodes, edges: visibleEdges };
-  }, [graphData, activeNodeTypes]);
+    return { nodes: graphData.nodes, edges: graphData.edges };
+  }, [graphData]);
 
   const handleSelectEntity = useCallback((entity: SelectedEntity | null) => {
     setSelected(entity);
@@ -203,7 +195,7 @@ export function App() {
         onSelectDataset={(id) => void handleSelectDataset(id)}
         onDeleteDataset={(id) => void handleDeleteDataset(id)}
         onOpenUpload={() => setUploadOpen(true)}
-        activeNodeTypes={activeNodeTypes}
+        highlightedNodeTypes={highlightedNodeTypes}
         onToggleNodeType={handleToggleNodeType}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -231,6 +223,7 @@ export function App() {
           theme={theme}
           layoutName={layoutName}
           showEdgeLabels={showEdgeLabels}
+          highlightedNodeTypes={highlightedNodeTypes}
           selected={selected}
           trace={trace}
           searchQuery={searchQuery}
@@ -275,11 +268,17 @@ export function App() {
           onZoomOut={() => graphRef.current?.zoomOut()}
           onFit={() => graphRef.current?.fit()}
           onRelayout={() => graphRef.current?.runLayout()}
-          hasActiveFocus={Boolean(selected || trace || searchQuery.trim())}
+          hasActiveFocus={Boolean(
+            selected ||
+              trace ||
+              searchQuery.trim() ||
+              highlightedNodeTypes.size > 0,
+          )}
           onResetFocus={() => {
             setSelected(null);
             setTrace(null);
             setSearchQuery("");
+            setHighlightedNodeTypes(new Set());
           }}
           unmappedCount={graphData?.stats.unmapped_facility_count ?? 0}
         />
@@ -303,6 +302,7 @@ export function App() {
           nodes={visibleGraph.nodes}
           edges={visibleGraph.edges}
           theme={theme}
+          highlightedNodeTypes={highlightedNodeTypes}
           selected={selected}
           trace={trace}
           expanded={mapExpanded}

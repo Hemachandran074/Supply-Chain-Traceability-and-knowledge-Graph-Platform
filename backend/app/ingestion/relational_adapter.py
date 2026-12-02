@@ -171,32 +171,13 @@ def try_parse_relational_master(
                         id=org_id,
                         label=cust_name,
                         node_type=NodeType.ORGANIZATION,
+                        coordinates=coords,
                         properties={
                             "data_layer": "master",
                             "customer_id": cust_id,
                             "role": "End Client",
                             "industry": _clean_str(raw.get("industry")),
                             "market_segment": _clean_str(raw.get("market_segment")),
-                            "city": city,
-                            "country": country,
-                        },
-                        provenance=prov,
-                        is_stub=False,
-                    ),
-                )
-
-                fac_id = f"fac:{_slugify(cust_id)}"
-                fac_label = f"{cust_name} ({city})" if city else f"{cust_name} Site"
-                _merge_node(
-                    nodes,
-                    GraphNode(
-                        id=fac_id,
-                        label=fac_label,
-                        node_type=NodeType.FACILITY,
-                        coordinates=coords,
-                        properties={
-                            "data_layer": "master",
-                            "facility_type": "Client Location",
                             "city": city,
                             "country": country,
                             "latitude": coords.latitude if coords else None,
@@ -206,7 +187,6 @@ def try_parse_relational_master(
                         is_stub=False,
                     ),
                 )
-                _add_edge(edges, org_id, fac_id, EdgeType.LOCATED_AT, prov)
 
             elif is_facility:
                 fac_raw_id = _clean_str(raw.get("facility_id"))

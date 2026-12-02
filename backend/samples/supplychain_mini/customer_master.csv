@@ -1,0 +1,13 @@
+Customer_ID,Customer_Name,Industry,Market_Segment,Country,City,Latitude,Longitude
+CUST00009,Harley Lopez,IT,B2C,Japan,Toronto,-71.0147,-154.1607
+CUST00141,Corey Miller,IT,B2B,UK,London,67.0957,124.9419
+CUST00150,Corey Brown,Education,B2C,Germany,Tokyo,17.7043,-97.8353
+CUST00235,Jamie Brown,Manufacturing,B2C,UK,Madrid,-1.1616,59.9762
+CUST00246,Taylor Jones,Manufacturing,B2C,Denmark,London,-34.3129,-100.0527
+CUST00313,Harley Miller,Education,B2C,Australia,Sao Paulo,-22.5805,-60.4112
+CUST00319,Jordan Williams,Manufacturing,B2C,Denmark,Tokyo,-62.1972,14.074
+CUST00321,Avery Anderson,IT,B2B,Spain,Paris,26.248,-26.9179
+CUST00379,Kris Davis,Education,B2B,Denmark,Paris,-10.0721,82.4332
+CUST00391,Jamie Brown,Finance,B2B,France,Sydney,-4.4017,160.9526
+CUST00431,Sam Miller,IT,B2B,France,Amsterdam,62.4544,62.6472
+CUST00471,Avery Clark,IT,B2C,USA,Seoul,-16.7208,-36.8595

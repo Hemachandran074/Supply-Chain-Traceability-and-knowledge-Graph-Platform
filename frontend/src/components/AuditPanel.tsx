@@ -73,7 +73,11 @@ export function AuditPanel({
             (typeof evt.properties.gs1_what === "string"
               ? evt.properties.gs1_what
               : "Missing"),
-          where: facility ?? "Missing facility",
+          where:
+            facility ??
+            (typeof evt.properties.gs1_where === "string"
+              ? evt.properties.gs1_where
+              : "Missing location"),
           when:
             typeof evt.properties.timestamp === "string" &&
             evt.properties.timestamp
@@ -279,7 +283,7 @@ export function AuditPanel({
                   <span className="connection-name">{n.label}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  {n.node_type === "Facility" && (
+                  {(n.node_type === "Facility" || n.coordinates !== null) && (
                     <span
                       className={`pill-badge ${
                         n.coordinates ? "pill-verified" : "pill-inferred"

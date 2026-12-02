@@ -1,0 +1,11 @@
+Supplier_ID,Supplier_Name,Country,Region,On_Time_Delivery_Rate,Certification_Level,Preferred_Supplier_Flag
+SUP00005,Ultra Gamma LLC,Canada,North,0.89,ISO 9001,1
+SUP00015,Ultra Eco LLC,China,South,0.79,ISO 14001,1
+SUP00021,Nova Eco LLC,Germany,Central,0.7,ISO 9001,1
+SUP00025,Fusion Vertex Inc,Denmark,Central,0.83,ISO 45001,0
+SUP00030,Prime Omega Corp,India,Central,0.88,ISO 14001,0
+SUP00032,Prime Vertex Inc,Germany,South,0.87,ISO 14001,0
+SUP00037,Nova Gamma Ltd,Denmark,East,0.87,ISO 9001,0
+SUP00054,Ultra Fusion Corp,Canada,South,0.7,None,1
+SUP00055,Eco Pioneer Corp,China,East,0.79,ISO 14001,1
+SUP00091,Beta Fusion GmbH,China,South,0.84,ISO 9001,0

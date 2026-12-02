@@ -48,6 +48,7 @@
   --border-default: transparent;
   --border-strong: rgba(255, 255, 255, 0.14);
   --divider-subtle: rgba(255, 255, 255, 0.06);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
   --halo-toolbar: 0 4px 16px rgba(0, 0, 0, 0.42);
   --halo-drawer: 0 12px 36px rgba(0, 0, 0, 0.6);
 
@@ -77,6 +78,7 @@
   --border-default: transparent;
   --border-strong: #c8c8d8;
   --divider-subtle: rgba(27, 27, 31, 0.07);
+  --scrollbar-thumb: rgba(27, 27, 31, 0.22);
   --halo-toolbar: 0 2px 14px rgba(27, 27, 31, 0.09);
   --halo-drawer: 0 10px 32px rgba(27, 27, 31, 0.14);
 

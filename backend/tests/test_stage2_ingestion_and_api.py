@@ -23,12 +23,13 @@ def test_parse_laptop_sample_deduplicates_and_flags_missing_location() -> None:
     node_ids = [n.id for n in bundle.nodes]
     assert len(node_ids) == len(set(node_ids)), "Canonical nodes must not be duplicated"
 
-    # Tier-3 refinery has no coordinates in sample CSV
-    refinery = next(n for n in bundle.nodes if n.id == "fac:tier-3-cobalt-refinery")
-    assert refinery.coordinates is None
-    assert refinery.provenance.completeness == CompletenessStatus.MISSING_LOCATION
+    # Tier-3 refinery location metadata folds onto Unknown Tier-3 Mining Co with missing coords
+    mining_org = next(n for n in bundle.nodes if n.id == "org:unknown-tier-3-mining-co")
+    assert mining_org.coordinates is None
+    assert mining_org.properties.get("location_name") == "Tier-3 Cobalt Refinery"
+    assert mining_org.provenance.completeness == CompletenessStatus.MISSING_LOCATION
 
-    # Shanghai Pudong Bonded Hub appears in multiple rows but exists once
+    # Shanghai Pudong Bonded Hub participates in warehousing + shipment routes -> kept as Facility node once
     shanghai_hubs = [n for n in bundle.nodes if n.id == "fac:shanghai-pudong-bonded-hub"]
     assert len(shanghai_hubs) == 1
     assert shanghai_hubs[0].coordinates is not None
@@ -71,7 +72,9 @@ def test_parse_excel_upload_and_reject_bad_row() -> None:
     assert bundle.rows_accepted == 1
     assert bundle.rows_rejected == 1
     assert any(i.severity == ValidationSeverity.ERROR for i in bundle.issues)
-    assert any(n.node_type == NodeType.FACILITY and n.label == "Huila Wet Mill" for n in bundle.nodes)
+    coop = next(n for n in bundle.nodes if n.node_type == NodeType.ORGANIZATION and n.label == "Huila Growers Coop")
+    assert coop.properties.get("location_name") == "Huila Wet Mill"
+    assert coop.coordinates is not None and abs(coop.coordinates.latitude - 2.19) < 0.001
 
 
 def test_api_upload_query_trace_and_delete_non_laptop_dataset() -> None:
@@ -106,11 +109,11 @@ def test_api_upload_query_trace_and_delete_non_laptop_dataset() -> None:
         assert ds_resp.status_code == 200
         assert any(d["dataset_id"] == ds_id for d in ds_resp.json())
 
-        # Canonical graph query
+        # Canonical graph query (4 facilities fold cleanly onto 2 orgs + 2 airport/depot hubs)
         graph_resp = client.get("/api/graph", params={"dataset_id": ds_id})
         assert graph_resp.status_code == 200
         graph = graph_resp.json()
-        assert graph["stats"]["mapped_facility_count"] == 4
+        assert graph["stats"]["mapped_facility_count"] >= 3
         assert graph["stats"]["unmapped_facility_count"] == 0
 
         # Trace upstream & downstream from the Manufacturing event

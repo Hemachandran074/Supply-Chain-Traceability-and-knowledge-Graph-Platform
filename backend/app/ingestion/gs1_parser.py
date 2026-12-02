@@ -136,9 +136,39 @@ def parse_master_data_file(
     filename: str,
     dataset_id: str | None = None,
 ) -> ParsedGraphBundle:
-    """Parse Master Data (stable Organizations, Facilities, Materials, Products)."""
-    df = _load_dataframe(content, filename)
+    """Parse Master Data (CSV, Excel, or JSON) into canonical Organizations, Facilities, Materials, Products."""
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "master-dataset")
+    ext = Path(filename).suffix.lower()
+    if ext in {".json", ".jsonl"}:
+        from app.ingestion.generic_mapper import (
+            normalize_records_to_df,
+            parse_generic_dataframe,
+            parse_generic_graph_json,
+            parse_json_payload,
+        )
+
+        shape, payload = parse_json_payload(content, filename)
+        if shape == "graph":
+            return parse_generic_graph_json(payload, filename, resolved_dataset_id)
+        if shape == "sections":
+            bundles = [
+                parse_generic_dataframe(
+                    normalize_records_to_df(rows),
+                    f"{filename}#{sec}",
+                    resolved_dataset_id,
+                    prefer_layer="master",
+                    compact_locations=False,
+                )
+                for sec, rows in payload.items()
+                if rows
+            ]
+            return merge_parsed_bundles(bundles, None, resolved_dataset_id)
+        df = normalize_records_to_df(payload)
+        return parse_generic_dataframe(
+            df, filename, resolved_dataset_id, prefer_layer="master"
+        )
+
+    df = _load_dataframe(content, filename)
     issues: list[ValidationIssue] = []
 
     if df.empty:
@@ -161,32 +191,15 @@ def parse_master_data_file(
         )
 
     if "entity_type" not in df.columns or "name" not in df.columns:
+        from app.ingestion.generic_mapper import parse_generic_dataframe
         from app.ingestion.relational_adapter import try_parse_relational_master
 
         rel_bundle = try_parse_relational_master(df, filename, resolved_dataset_id)
         if rel_bundle is not None:
             return rel_bundle
 
-        issues.append(
-            ValidationIssue(
-                row_number=0,
-                field="headers",
-                severity=ValidationSeverity.ERROR,
-                message=(
-                    "Master data file must include 'entity_type' and 'name' columns, "
-                    "or match supplier/product/customer/facility master columns."
-                ),
-            )
-        )
-        return ParsedGraphBundle(
-            dataset_id=resolved_dataset_id,
-            source_name=filename,
-            nodes=[],
-            edges=[],
-            rows_total=len(df),
-            rows_accepted=0,
-            rows_rejected=len(df),
-            issues=issues,
+        return parse_generic_dataframe(
+            df, filename, resolved_dataset_id, prefer_layer="master"
         )
 
     nodes: dict[str, GraphNode] = {}
@@ -343,11 +356,47 @@ def parse_event_data_file(
     max_rows: int | None = 150,
 ) -> ParsedGraphBundle:
     """
-    Parse GS1-aligned Event Data (What, Where, When, Why + Who) tolerating incomplete fields.
+    Parse GS1-aligned Event Data (CSV, Excel, or JSON) tolerating incomplete fields.
     References Master entities via stub canonical nodes so Master metadata is never overwritten.
     """
-    df = _load_dataframe(content, filename)
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "event-dataset")
+    ext = Path(filename).suffix.lower()
+    if ext in {".json", ".jsonl"}:
+        from app.ingestion.generic_mapper import (
+            normalize_records_to_df,
+            parse_generic_dataframe,
+            parse_generic_graph_json,
+            parse_json_payload,
+        )
+
+        shape, payload = parse_json_payload(content, filename)
+        if shape == "graph":
+            return parse_generic_graph_json(payload, filename, resolved_dataset_id)
+        if shape == "sections":
+            bundles = [
+                parse_generic_dataframe(
+                    normalize_records_to_df(rows),
+                    f"{filename}#{sec}",
+                    resolved_dataset_id,
+                    prefer_layer="event",
+                    max_event_rows=max_rows,
+                    compact_locations=False,
+                )
+                for sec, rows in payload.items()
+                if rows
+            ]
+            return merge_parsed_bundles(None, bundles, resolved_dataset_id)
+        df = normalize_records_to_df(payload)
+        return parse_generic_dataframe(
+            df,
+            filename,
+            resolved_dataset_id,
+            prefer_layer="event",
+            max_event_rows=max_rows,
+            compact_locations=False,
+        )
+
+    df = _load_dataframe(content, filename)
     issues: list[ValidationIssue] = []
 
     if df.empty:
@@ -372,6 +421,7 @@ def parse_event_data_file(
     has_why_type = any(c in df.columns for c in ("why_activity_type", "activity_type"))
     has_why_name = any(c in df.columns for c in ("why_activity_name", "activity_name"))
     if not (has_why_type and has_why_name):
+        from app.ingestion.generic_mapper import parse_generic_dataframe
         from app.ingestion.relational_adapter import try_parse_relational_events
 
         rel_bundle = try_parse_relational_events(
@@ -380,26 +430,13 @@ def parse_event_data_file(
         if rel_bundle is not None:
             return rel_bundle
 
-        issues.append(
-            ValidationIssue(
-                row_number=0,
-                field="headers",
-                severity=ValidationSeverity.ERROR,
-                message=(
-                    "Event data must include 'why_activity_type'/'why_activity_name', "
-                    "or match procurement_orders/sales_orders columns."
-                ),
-            )
-        )
-        return ParsedGraphBundle(
-            dataset_id=resolved_dataset_id,
-            source_name=filename,
-            nodes=[],
-            edges=[],
-            rows_total=len(df),
-            rows_accepted=0,
-            rows_rejected=len(df),
-            issues=issues,
+        return parse_generic_dataframe(
+            df,
+            filename,
+            resolved_dataset_id,
+            prefer_layer="event",
+            max_event_rows=max_rows,
+            compact_locations=False,
         )
 
     nodes: dict[str, GraphNode] = {}
@@ -774,11 +811,15 @@ def merge_parsed_bundles(
                 )
             )
 
+    from app.ingestion.location_compactor import compact_location_nodes
+
+    final_nodes, final_edges = compact_location_nodes(list(nodes.values()), valid_edges)
+
     return ParsedGraphBundle(
         dataset_id=_slugify(dataset_id),
         source_name=" + ".join(source_parts) if source_parts else "linked-upload",
-        nodes=list(nodes.values()),
-        edges=valid_edges,
+        nodes=final_nodes,
+        edges=final_edges,
         rows_total=rows_total,
         rows_accepted=rows_accepted,
         rows_rejected=rows_rejected,

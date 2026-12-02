@@ -22,6 +22,7 @@ import {
 import type {
   GraphEdge,
   GraphNode,
+  NodeType,
   SelectedEntity,
   ThemeMode,
   TraceResponse,
@@ -32,6 +33,7 @@ interface MapOverlayPanelProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
   theme: ThemeMode;
+  highlightedNodeTypes: Set<NodeType>;
   selected: SelectedEntity | null;
   trace: TraceResponse | null;
   expanded: boolean;
@@ -49,6 +51,7 @@ export function MapOverlayPanel({
   nodes,
   edges,
   theme,
+  highlightedNodeTypes,
   selected,
   trace,
   expanded,
@@ -92,16 +95,21 @@ export function MapOverlayPanel({
         properties: {
           id: fac.id,
           label: fac.label,
-          facility_type: String(fac.properties.facility_type ?? "Facility"),
+          node_type: fac.node_type,
+          facility_type: String(fac.properties.facility_type ?? fac.properties.role ?? fac.node_type),
           city: String(fac.properties.city ?? ""),
           country: String(fac.properties.country ?? ""),
           confidence: fac.provenance.confidence,
           highlighted:
-            fac.id === selectedId || tracedIds.has(fac.id) ? 1 : 0,
+            fac.id === selectedId ||
+            tracedIds.has(fac.id) ||
+            highlightedNodeTypes.has(fac.node_type)
+              ? 1
+              : 0,
         },
       })),
     }),
-    [geoData.mappedFacilities, selectedId, tracedIds],
+    [geoData.mappedFacilities, selectedId, tracedIds, highlightedNodeTypes],
   );
 
   const routeGeoJson = useMemo(
@@ -213,6 +221,8 @@ export function MapOverlayPanel({
             "case",
             ["==", ["get", "highlighted"], 1],
             "#a8a5ff",
+            ["==", ["get", "node_type"], "Organization"],
+            "#818cf8",
             "#22d3ee",
           ],
           "circle-stroke-width": 2,
@@ -426,7 +436,7 @@ export function MapOverlayPanel({
             onClick={() => setShowFacilities((v) => !v)}
           >
             <span className="dot" style={{ backgroundColor: "#22d3ee" }} />
-            <span>Facilities ({geoData.mappedFacilities.length})</span>
+            <span>Locations ({geoData.mappedFacilities.length})</span>
           </button>
           <button
             type="button"

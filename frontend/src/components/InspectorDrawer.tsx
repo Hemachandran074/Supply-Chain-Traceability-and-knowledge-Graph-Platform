@@ -236,7 +236,16 @@ export function InspectorDrawer({
               <span className="prop-key">Where</span>
               <span className="prop-val">
                 {connections.find((c) => c.edge.edge_type === "OCCURRED_AT")?.peer
-                  ?.label ?? "Missing facility"}
+                  ?.label ??
+                  (typeof selected.node.properties.gs1_where === "string"
+                    ? selected.node.properties.gs1_where
+                    : String(
+                        connections.find((c) => c.edge.edge_type === "PERFORMED_BY")
+                          ?.peer?.properties.location_name ??
+                          connections.find((c) => c.edge.edge_type === "PERFORMED_BY")
+                            ?.peer?.properties.city ??
+                          "Missing location",
+                      ))}
               </span>
             </div>
             <div className="prop-row">

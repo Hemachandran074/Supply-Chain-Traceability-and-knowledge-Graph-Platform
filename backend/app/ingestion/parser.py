@@ -263,8 +263,19 @@ def _load_dataframe(content: bytes, filename: str) -> pd.DataFrame:
         df = pd.read_csv(cleaned_buf, dtype=str, keep_default_na=False, index_col=False)
     elif ext in {".xlsx", ".xls"}:
         df = pd.read_excel(io.BytesIO(content), dtype=str, keep_default_na=False)
+    elif ext in {".json", ".jsonl"}:
+        from app.ingestion.generic_mapper import normalize_records_to_df, parse_json_payload
+
+        shape, payload = parse_json_payload(content, filename)
+        if shape != "records":
+            raise ValueError(
+                "Multi-section or graph JSON payload should be handled by generic JSON parser."
+            )
+        return normalize_records_to_df(payload)
     else:
-        raise ValueError(f"Unsupported file extension '{ext}'. Upload a .csv or .xlsx file.")
+        raise ValueError(
+            f"Unsupported file extension '{ext}'. Upload a .csv, .xlsx, .xls, .json, or .jsonl file."
+        )
     df.columns = [re.sub(r"[\s\-]+", "_", str(c).strip().lower()) for c in df.columns]
     return df
 
@@ -336,9 +347,49 @@ def parse_supply_chain_file(
     filename: str,
     dataset_id: str | None = None,
 ) -> ParsedGraphBundle:
-    """Parse and validate a single denormalized CSV/Excel file into canonical nodes and edges."""
-    df = _load_dataframe(content, filename)
+    """Parse and validate a CSV, Excel, or JSON file into canonical nodes and edges."""
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "uploaded-dataset")
+    ext = Path(filename).suffix.lower()
+
+    if ext in {".json", ".jsonl"}:
+        from app.ingestion.generic_mapper import (
+            normalize_records_to_df,
+            parse_generic_dataframe,
+            parse_generic_graph_json,
+            parse_json_payload,
+        )
+        from app.ingestion.gs1_parser import merge_parsed_bundles
+
+        shape, payload = parse_json_payload(content, filename)
+        if shape == "graph":
+            return parse_generic_graph_json(payload, filename, resolved_dataset_id)
+        if shape == "sections":
+            bundles: list[ParsedGraphBundle] = []
+            for section_name, rows in payload.items():
+                sec_df = normalize_records_to_df(rows)
+                if sec_df.empty:
+                    continue
+                layer = (
+                    "master"
+                    if any(k in section_name for k in ("master", "supplier", "product", "customer", "facility", "material"))
+                    else "event"
+                    if any(k in section_name for k in ("event", "order", "shipment", "activity"))
+                    else None
+                )
+                bundles.append(
+                    parse_generic_dataframe(
+                        sec_df,
+                        f"{filename}#{section_name}",
+                        resolved_dataset_id,
+                        prefer_layer=layer,
+                        compact_locations=False,
+                    )
+                )
+            return merge_parsed_bundles(bundles, None, resolved_dataset_id)
+        df = normalize_records_to_df(payload)
+        return parse_generic_dataframe(df, filename, resolved_dataset_id, max_event_rows=300)
+
+    df = _load_dataframe(content, filename)
     issues: list[ValidationIssue] = []
 
     if df.empty:
@@ -361,23 +412,10 @@ def parse_supply_chain_file(
         )
 
     if "activity_type" not in df.columns or "activity_name" not in df.columns:
-        issues.append(
-            ValidationIssue(
-                row_number=0,
-                field="headers",
-                severity=ValidationSeverity.ERROR,
-                message="File must include at least 'activity_type' and 'activity_name' columns.",
-            )
-        )
-        return ParsedGraphBundle(
-            dataset_id=resolved_dataset_id,
-            source_name=filename,
-            nodes=[],
-            edges=[],
-            rows_total=len(df),
-            rows_accepted=0,
-            rows_rejected=len(df),
-            issues=issues,
+        from app.ingestion.generic_mapper import parse_generic_dataframe
+
+        return parse_generic_dataframe(
+            df, filename, resolved_dataset_id, max_event_rows=300
         )
 
     nodes: dict[str, GraphNode] = {}
@@ -758,11 +796,15 @@ def parse_supply_chain_file(
                 )
             )
 
+    from app.ingestion.location_compactor import compact_location_nodes
+
+    final_nodes, final_edges = compact_location_nodes(list(nodes.values()), valid_edges)
+
     return ParsedGraphBundle(
         dataset_id=resolved_dataset_id,
         source_name=filename,
-        nodes=list(nodes.values()),
-        edges=valid_edges,
+        nodes=final_nodes,
+        edges=final_edges,
         rows_total=len(df),
         rows_accepted=rows_accepted,
         rows_rejected=rows_rejected,

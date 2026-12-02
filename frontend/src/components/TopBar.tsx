@@ -22,7 +22,7 @@ interface TopBarProps {
   onSelectDataset: (datasetId: string | null) => void;
   onDeleteDataset: (datasetId: string) => void;
   onOpenUpload: () => void;
-  activeNodeTypes: Set<NodeType>;
+  highlightedNodeTypes: Set<NodeType>;
   onToggleNodeType: (nodeType: NodeType) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -47,7 +47,7 @@ export function TopBar({
   onSelectDataset,
   onDeleteDataset,
   onOpenUpload,
-  activeNodeTypes,
+  highlightedNodeTypes,
   onToggleNodeType,
   searchQuery,
   onSearchChange,
@@ -110,23 +110,35 @@ export function TopBar({
       {/* Top-Center: Excalidraw-inspired compact floating toolbar + subtle helper hint */}
       <div className="center-stack">
         <div className="floating-pill top-center-bar">
-          <div className="filter-strip" aria-label="Node type filters">
+          <div className="filter-strip" aria-label="Highlight node types">
             {ALL_NODE_TYPES.map((nt) => {
               const meta = NODE_META[nt];
-              const isActive = activeNodeTypes.has(nt);
+              const isHighlighted = highlightedNodeTypes.has(nt);
+              const anyHighlighted = highlightedNodeTypes.size > 0;
               return (
                 <button
                   key={nt}
                   type="button"
-                  className={`filter-chip ${isActive ? "active" : ""}`}
+                  className={`filter-chip ${isHighlighted ? "active" : ""}`}
+                  style={
+                    anyHighlighted && !isHighlighted
+                      ? { opacity: 0.45 }
+                      : undefined
+                  }
                   onClick={() => onToggleNodeType(nt)}
-                  title={`Toggle ${meta.plural}`}
+                  title={
+                    isHighlighted
+                      ? `Clear ${meta.plural} highlight`
+                      : `Highlight ${meta.plural}`
+                  }
                 >
                   <span
                     className="dot"
                     style={{
-                      backgroundColor: isActive ? meta.color : "transparent",
-                      border: `1.5px solid ${meta.color}`,
+                      backgroundColor: meta.color,
+                      boxShadow: isHighlighted
+                        ? `0 0 0 2px ${meta.color}44`
+                        : undefined,
                     }}
                   />
                   <span>{meta.plural}</span>

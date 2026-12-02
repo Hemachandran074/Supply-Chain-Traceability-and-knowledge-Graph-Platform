@@ -147,7 +147,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                     ref={masterRef}
                     type="file"
                     multiple
-                    accept=".csv,.xlsx,.xls"
+                    accept=".csv,.xlsx,.xls,.json,.jsonl"
                     style={{ display: "none" }}
                     onChange={(e) =>
                       setMasterFiles(Array.from(e.target.files ?? []))
@@ -162,7 +162,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                   <div style={{ marginTop: 3, fontSize: 11, color: "var(--text-muted)" }}>
                     {masterFiles.length > 0
                       ? masterFiles.map((f) => f.name).join(", ")
-                      : "Select 1+ files (suppliers, products, customers, facilities)"}
+                      : "CSV / Excel / JSON (entities, sites, products)"}
                   </div>
                 </div>
 
@@ -181,7 +181,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                     ref={eventRef}
                     type="file"
                     multiple
-                    accept=".csv,.xlsx,.xls"
+                    accept=".csv,.xlsx,.xls,.json,.jsonl"
                     style={{ display: "none" }}
                     onChange={(e) =>
                       setEventFiles(Array.from(e.target.files ?? []))
@@ -196,7 +196,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                   <div style={{ marginTop: 3, fontSize: 11, color: "var(--text-muted)" }}>
                     {eventFiles.length > 0
                       ? eventFiles.map((f) => f.name).join(", ")
-                      : "Select 1+ files (GS1 events, procurement/sales orders)"}
+                      : "CSV / Excel / JSON (events, orders, shipments)"}
                   </div>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               <input
                 ref={combinedRef}
                 type="file"
-                accept=".csv,.xlsx,.xls"
+                accept=".csv,.xlsx,.xls,.json,.jsonl"
                 style={{ display: "none" }}
                 onChange={(e) => setCombinedFile(e.target.files?.[0] ?? null)}
               />
@@ -240,7 +240,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               <div style={{ marginTop: 8, fontSize: 13, fontWeight: 500 }}>
                 {combinedFile
                   ? combinedFile.name
-                  : "Click or drop a denormalized .csv / .xlsx file"}
+                  : "Click or drop a .csv, .xlsx, .json, or .jsonl file"}
               </div>
               <div style={{ marginTop: 4, fontSize: 11.5, color: "var(--text-muted)" }}>
                 Incomplete rows are accepted and flagged in the Gap Audit panel.

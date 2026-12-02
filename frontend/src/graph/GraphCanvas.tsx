@@ -5,6 +5,7 @@ import type {
   GraphEdge,
   GraphLayoutName,
   GraphNode,
+  NodeType,
   SelectedEntity,
   ThemeMode,
   TraceResponse,
@@ -28,6 +29,7 @@ interface GraphCanvasProps {
   theme: ThemeMode;
   layoutName: GraphLayoutName;
   showEdgeLabels: boolean;
+  highlightedNodeTypes: Set<NodeType>;
   selected: SelectedEntity | null;
   trace: TraceResponse | null;
   searchQuery: string;
@@ -85,6 +87,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
       theme,
       layoutName,
       showEdgeLabels,
+      highlightedNodeTypes,
       selected,
       trace,
       searchQuery,
@@ -413,24 +416,32 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
           return;
         }
 
-        if (query) {
-          const matching = cy
-            .nodes()
-            .filter((n) =>
+        if (query || highlightedNodeTypes.size > 0) {
+          const matching = cy.nodes().filter((n) => {
+            const matchesType =
+              highlightedNodeTypes.size === 0 ||
+              highlightedNodeTypes.has(n.data("nodeType") as NodeType);
+            const matchesQuery =
+              !query ||
               String(n.data("shortLabel") ?? "")
                 .toLowerCase()
-                .includes(query),
-            );
+                .includes(query);
+            return matchesType && matchesQuery;
+          });
+
           if (matching.length > 0) {
-            const connected = matching.closedNeighborhood();
-            cy.elements().not(connected).addClass("dimmed");
+            const connectedEdges = matching.connectedEdges();
+            cy.elements().not(matching.union(connectedEdges)).addClass("dimmed");
             matching.addClass("highlighted");
+            if (query) {
+              connectedEdges.addClass("highlighted");
+            }
           } else {
             cy.elements().addClass("dimmed");
           }
         }
       });
-    }, [selected, trace, searchQuery, nodes, edges]);
+    }, [selected, trace, searchQuery, highlightedNodeTypes, nodes, edges]);
 
     return <div ref={containerRef} className="cytoscape-container" />;
   },

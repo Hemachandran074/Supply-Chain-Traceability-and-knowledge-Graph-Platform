@@ -120,13 +120,21 @@ def _analyze_gaps(
     master_count = 0
     event_count = 0
 
+    node_by_id = {n.id: n for n in nodes}
+
     for node in nodes:
         if node.node_type in master_types:
             master_count += 1
         else:
             event_count += 1
 
-        if node.node_type == NodeType.FACILITY and node.coordinates is None:
+        if (
+            node.node_type == NodeType.FACILITY
+            or (
+                node.node_type == NodeType.ORGANIZATION
+                and (node.properties.get("location_name") or node.properties.get("city"))
+            )
+        ) and node.coordinates is None:
             gaps.append(
                 DataGapItem(
                     entity_id=node.id,
@@ -135,7 +143,7 @@ def _analyze_gaps(
                     gap_type=GapType.MISSING_COORDINATES,
                     severity="warning",
                     missing_dimensions=["where"],
-                    message=f"Facility '{node.label}' has no geographic coordinates.",
+                    message=f"{node.node_type.value} '{node.label}' has location metadata without geographic coordinates.",
                 )
             )
 
@@ -174,7 +182,21 @@ def _analyze_gaps(
                     )
                 )
 
-            if not any(e.edge_type == EdgeType.OCCURRED_AT for e in out_edges):
+            has_facility = any(e.edge_type == EdgeType.OCCURRED_AT for e in out_edges)
+            has_org_location = any(
+                e.edge_type == EdgeType.PERFORMED_BY
+                and (
+                    (org := node_by_id.get(e.target_id)) is not None
+                    and (
+                        org.coordinates is not None
+                        or bool(org.properties.get("location_name"))
+                        or bool(org.properties.get("city"))
+                        or bool(org.properties.get("country"))
+                    )
+                )
+                for e in out_edges
+            )
+            if not (has_facility or has_org_location or node.properties.get("gs1_where")):
                 missing_dims.append("where")
                 gaps.append(
                     DataGapItem(
@@ -184,7 +206,7 @@ def _analyze_gaps(
                         gap_type=GapType.MISSING_FACILITY,
                         severity="warning",
                         missing_dimensions=["where"],
-                        message=f"Event '{node.label}' is missing a 'where' facility location.",
+                        message=f"Event '{node.label}' is missing a 'where' location.",
                     )
                 )
 
@@ -549,11 +571,18 @@ class GraphRepository:
         activity_type_counts = dict(
             Counter(n.activity_type.value for n in nodes if n.activity_type is not None)
         )
-        mapped_facs = sum(
-            1 for n in nodes if n.node_type == NodeType.FACILITY and n.coordinates is not None
-        )
+        mapped_facs = sum(1 for n in nodes if n.coordinates is not None)
         unmapped_facs = sum(
-            1 for n in nodes if n.node_type == NodeType.FACILITY and n.coordinates is None
+            1
+            for n in nodes
+            if n.coordinates is None
+            and (
+                n.node_type == NodeType.FACILITY
+                or (
+                    n.node_type == NodeType.ORGANIZATION
+                    and (n.properties.get("location_name") or n.properties.get("city"))
+                )
+            )
         )
         gaps, master_count, event_count, completeness_pct = _analyze_gaps(nodes, edges)
 
