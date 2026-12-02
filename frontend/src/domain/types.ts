@@ -196,3 +196,73 @@ export const NODE_META: Record<
     tint: "rgba(139, 92, 246, 0.16)",
   },
 };
+
+export type LLMProviderName =
+  | "auto"
+  | "anthropic"
+  | "gemini"
+  | "groq"
+  | "openai"
+  | "ollama"
+  | "schema_planner";
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatLLMOverride {
+  provider: LLMProviderName;
+  model?: string | null;
+  api_key?: string | null;
+  base_url?: string | null;
+}
+
+export interface EntityCitation {
+  id: string;
+  label: string;
+  node_type?: NodeType | string | null;
+  activity_type?: ActivityType | string | null;
+  dataset_id?: string | null;
+}
+
+export interface CypherExecutionTrace {
+  purpose: string;
+  cypher: string;
+  parameters: Record<string, unknown>;
+  row_count: number;
+  explain_ok: boolean;
+  plan_operators: string[];
+  notifications: string[];
+  error?: string | null;
+  recovered?: boolean;
+  sample_rows: Record<string, unknown>[];
+}
+
+export interface ChatResponse {
+  answer: string;
+  dataset_id?: string | null;
+  mode: "llm" | "schema_planner";
+  provider?: string | null;
+  model?: string | null;
+  fallback_reason?: string | null;
+  citations: EntityCitation[];
+  highlight_node_ids: string[];
+  cypher_queries: CypherExecutionTrace[];
+  suggested_followups: string[];
+  schema_version?: string | null;
+}
+
+export interface ChatStatusResponse {
+  neo4j_connected: boolean;
+  neo4j_version?: string | null;
+  cypher_25_enabled: boolean;
+  schema_retrieved_at?: string | null;
+  schema_file?: string | null;
+  node_labels: string[];
+  relationship_types: string[];
+  datasets: Array<{ dataset_id: string; node_count: number; labels?: string[] }>;
+  configured_provider?: string | null;
+  configured_model?: string | null;
+  available_providers: string[];
+}

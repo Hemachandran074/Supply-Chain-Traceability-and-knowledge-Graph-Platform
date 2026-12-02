@@ -1,5 +1,9 @@
 import type {
   CanonicalGraphResponse,
+  ChatLLMOverride,
+  ChatResponse,
+  ChatStatusResponse,
+  ChatTurn,
   DatasetSummary,
   TraceResponse,
   UploadResponse,
@@ -133,4 +137,30 @@ export function getTemplateDownloadUrl(
   kind: "combined" | "master" | "event" = "combined",
 ): string {
   return `/api/template?kind=${kind}`;
+}
+
+export async function fetchChatStatus(): Promise<ChatStatusResponse> {
+  const res = await fetch("/api/chat/status");
+  return handleJson<ChatStatusResponse>(res);
+}
+
+export async function askGraphChat(params: {
+  question: string;
+  datasetId?: string | null;
+  selectedNodeId?: string | null;
+  history?: ChatTurn[];
+  llmConfig?: ChatLLMOverride | null;
+}): Promise<ChatResponse> {
+  const res = await fetch("/api/chat/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: params.question,
+      dataset_id: params.datasetId ?? null,
+      selected_node_id: params.selectedNodeId ?? null,
+      history: params.history ?? [],
+      llm_config: params.llmConfig ?? null,
+    }),
+  });
+  return handleJson<ChatResponse>(res);
 }

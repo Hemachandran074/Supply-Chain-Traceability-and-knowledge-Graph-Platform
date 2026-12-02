@@ -6,6 +6,7 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
+  Sparkles,
 } from "lucide-react";
 import { ALL_NODE_TYPES, NODE_META } from "../domain/types";
 
@@ -18,6 +19,8 @@ interface CanvasControlsProps {
   hasActiveFocus: boolean;
   onResetFocus: () => void;
   unmappedCount: number;
+  chatOpen: boolean;
+  onToggleChat: () => void;
 }
 
 export function CanvasControls({
@@ -29,63 +32,84 @@ export function CanvasControls({
   hasActiveFocus,
   onResetFocus,
   unmappedCount,
+  chatOpen,
+  onToggleChat,
 }: CanvasControlsProps) {
   const [legendOpen, setLegendOpen] = useState(false);
 
   return (
     <>
-      {/* Excalidraw-style bottom-left zoom & canvas controls */}
+      {/* Excalidraw-style bottom-left stack: AI chatbot trigger above zoom & canvas controls */}
       <div className="bottom-left-bar">
-        <div className="floating-pill">
+        <div className="floating-pill chat-launch-pill">
           <button
             type="button"
-            className="btn btn-icon"
-            onClick={onZoomOut}
-            title="Zoom out"
+            className={`btn chat-launch-btn ${chatOpen ? "active" : ""}`}
+            onClick={onToggleChat}
+            title={
+              unmappedCount > 0
+                ? `Ask Graph AI (${unmappedCount} unmapped entities)`
+                : "Ask Graph AI Assistant"
+            }
+            aria-expanded={chatOpen}
           >
-            <Minus size={14} />
-          </button>
-          <span className="zoom-readout">{zoomPercent}%</span>
-          <button
-            type="button"
-            className="btn btn-icon"
-            onClick={onZoomIn}
-            title="Zoom in"
-          >
-            <Plus size={14} />
-          </button>
-          <div className="divider-v" />
-          <button
-            type="button"
-            className="btn btn-icon"
-            onClick={onFit}
-            title="Fit graph to screen"
-          >
-            <Maximize2 size={13} />
-          </button>
-          <button
-            type="button"
-            className="btn btn-icon"
-            onClick={onRelayout}
-            title="Re-arrange node spacing"
-          >
-            <RefreshCw size={13} />
+            <Sparkles size={14} />
+            <span>Ask AI</span>
           </button>
         </div>
 
-        {hasActiveFocus && (
+        <div className="bottom-left-row">
           <div className="floating-pill">
             <button
               type="button"
-              className="btn"
-              onClick={onResetFocus}
-              title="Clear selection and trace highlight"
+              className="btn btn-icon"
+              onClick={onZoomOut}
+              title="Zoom out"
             >
-              <RotateCcw size={13} />
-              <span>Clear Focus</span>
+              <Minus size={14} />
+            </button>
+            <span className="zoom-readout">{zoomPercent}%</span>
+            <button
+              type="button"
+              className="btn btn-icon"
+              onClick={onZoomIn}
+              title="Zoom in"
+            >
+              <Plus size={14} />
+            </button>
+            <div className="divider-v" />
+            <button
+              type="button"
+              className="btn btn-icon"
+              onClick={onFit}
+              title="Fit graph to screen"
+            >
+              <Maximize2 size={13} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-icon"
+              onClick={onRelayout}
+              title="Re-arrange node spacing"
+            >
+              <RefreshCw size={13} />
             </button>
           </div>
-        )}
+
+          {hasActiveFocus && (
+            <div className="floating-pill">
+              <button
+                type="button"
+                className="btn"
+                onClick={onResetFocus}
+                title="Clear selection and trace highlight"
+              >
+                <RotateCcw size={13} />
+                <span>Clear Focus</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Bottom-right collapsible legend button */}

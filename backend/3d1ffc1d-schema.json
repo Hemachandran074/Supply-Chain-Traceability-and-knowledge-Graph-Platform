@@ -1,0 +1,3256 @@
+{
+  "schema_retrieved_at": "2026-12-02T15:59:31.947330+00:00",
+  "database": "3d1ffc1d",
+  "neo4j_version": "5.27-aura",
+  "cypher_versions": [
+    "5",
+    "25"
+  ],
+  "value": {
+    "Organization": {
+      "count": 47,
+      "relationships": {
+        "SUPPLIES": {
+          "count": 37,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Organization",
+            "Material",
+            "Product"
+          ]
+        },
+        "DELIVERED_TO": {
+          "count": 4,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "PERFORMED_BY": {
+          "count": 46,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "ActivityEvent"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "latitude": {
+          "existence": false,
+          "type": "FLOAT",
+          "indexed": false,
+          "unique": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        },
+        "longitude": {
+          "existence": false,
+          "type": "FLOAT",
+          "indexed": false,
+          "unique": false
+        }
+      },
+      "labels": []
+    },
+    "ActivityEvent": {
+      "count": 47,
+      "relationships": {
+        "PRODUCES": {
+          "count": 23,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Material",
+            "Product"
+          ]
+        },
+        "PERFORMED_BY": {
+          "count": 46,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "DELIVERED_TO": {
+          "count": 15,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "NEXT_STAGE": {
+          "count": 23,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "ActivityEvent"
+          ]
+        },
+        "OCCURRED_AT": {
+          "count": 15,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Facility"
+          ]
+        },
+        "DESTINED_FOR": {
+          "count": 9,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Facility"
+          ]
+        },
+        "FED_INTO": {
+          "count": 22,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "Material",
+            "Product"
+          ]
+        },
+        "USES_SHIPMENT": {
+          "count": 31,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Shipment"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "activity_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        }
+      },
+      "labels": []
+    },
+    "Product": {
+      "count": 8,
+      "relationships": {
+        "FED_INTO": {
+          "count": 23,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "ActivityEvent"
+          ]
+        },
+        "SUPPLIES": {
+          "count": 37,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "PRODUCES": {
+          "count": 23,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "ActivityEvent"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        }
+      },
+      "labels": []
+    },
+    "Shipment": {
+      "count": 29,
+      "relationships": {
+        "DESTINED_FOR": {
+          "count": 7,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Facility"
+          ]
+        },
+        "DELIVERED_TO": {
+          "count": 15,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "DISPATCHES": {
+          "count": 7,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "Facility"
+          ]
+        },
+        "USES_SHIPMENT": {
+          "count": 31,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "ActivityEvent"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        }
+      },
+      "labels": []
+    },
+    "Material": {
+      "count": 14,
+      "relationships": {
+        "FED_INTO": {
+          "count": 22,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "ActivityEvent"
+          ]
+        },
+        "SUPPLIES": {
+          "count": 37,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "Organization"
+          ]
+        },
+        "PRODUCES": {
+          "count": 23,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "ActivityEvent"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        }
+      },
+      "labels": []
+    },
+    "Facility": {
+      "count": 13,
+      "relationships": {
+        "DISPATCHES": {
+          "count": 7,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "out",
+          "labels": [
+            "Shipment"
+          ]
+        },
+        "DESTINED_FOR": {
+          "count": 7,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "Shipment",
+            "ActivityEvent"
+          ]
+        },
+        "OCCURRED_AT": {
+          "count": 15,
+          "properties": {
+            "properties_json": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_ids": {
+              "existence": false,
+              "type": "LIST",
+              "array": true,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
+              "array": false,
+              "indexed": false
+            },
+            "notes": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "updated_at": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "dataset_id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "confidence": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "id": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "label": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "completeness": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "edge_type": {
+              "existence": false,
+              "type": "STRING",
+              "array": false,
+              "indexed": false
+            }
+          },
+          "direction": "in",
+          "labels": [
+            "ActivityEvent"
+          ]
+        }
+      },
+      "type": "node",
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "indexed": false,
+          "unique": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": false
+        },
+        "latitude": {
+          "existence": false,
+          "type": "FLOAT",
+          "indexed": true,
+          "unique": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "node_type": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "indexed": false,
+          "unique": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": false,
+          "unique": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "indexed": true,
+          "unique": true
+        },
+        "longitude": {
+          "existence": false,
+          "type": "FLOAT",
+          "indexed": true,
+          "unique": false
+        }
+      },
+      "labels": []
+    },
+    "PRODUCES": {
+      "type": "relationship",
+      "count": 23,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "PERFORMED_BY": {
+      "type": "relationship",
+      "count": 46,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "DELIVERED_TO": {
+      "type": "relationship",
+      "count": 34,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "NEXT_STAGE": {
+      "type": "relationship",
+      "count": 23,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "SUPPLIES": {
+      "type": "relationship",
+      "count": 37,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "DESTINED_FOR": {
+      "type": "relationship",
+      "count": 16,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "DISPATCHES": {
+      "type": "relationship",
+      "count": 7,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "OCCURRED_AT": {
+      "type": "relationship",
+      "count": 15,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "FED_INTO": {
+      "type": "relationship",
+      "count": 45,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    },
+    "USES_SHIPMENT": {
+      "type": "relationship",
+      "count": 31,
+      "properties": {
+        "properties_json": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_ids": {
+          "existence": false,
+          "type": "LIST",
+          "array": true,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
+          "array": false,
+          "indexed": false
+        },
+        "notes": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "updated_at": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "dataset_id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "confidence": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "id": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "label": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "completeness": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "edge_type": {
+          "existence": false,
+          "type": "STRING",
+          "array": false,
+          "indexed": false
+        }
+      }
+    }
+  }
+}

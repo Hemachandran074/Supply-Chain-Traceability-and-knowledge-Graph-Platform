@@ -25,6 +25,7 @@ import { UploadModal } from "./components/UploadModal";
 import { CanvasControls } from "./components/LegendBar";
 import { MapOverlayPanel } from "./map/MapOverlayPanel";
 import { AuditPanel } from "./components/AuditPanel";
+import { ChatPanel } from "./components/ChatPanel";
 
 export function App() {
   const graphRef = useRef<GraphCanvasHandle | null>(null);
@@ -37,6 +38,7 @@ export function App() {
   const [mapOpen, setMapOpen] = useState(false);
   const [mapExpanded, setMapExpanded] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
   const [activeDatasetId, setActiveDatasetId] = useState<string | null>(null);
@@ -209,7 +211,13 @@ export function App() {
         edgeCount={visibleGraph.edges.length}
         gapCount={gaps.length}
         auditOpen={auditOpen}
-        onToggleAudit={() => setAuditOpen((v) => !v)}
+        onToggleAudit={() =>
+          setAuditOpen((v) => {
+            const next = !v;
+            if (next) setChatOpen(false);
+            return next;
+          })
+        }
         mapOpen={mapOpen}
         onToggleMap={() => setMapOpen((v) => !v)}
       />
@@ -281,8 +289,59 @@ export function App() {
             setHighlightedNodeTypes(new Set());
           }}
           unmappedCount={graphData?.stats.unmapped_facility_count ?? 0}
+          chatOpen={chatOpen}
+          onToggleChat={() =>
+            setChatOpen((v) => {
+              const next = !v;
+              if (next) setAuditOpen(false);
+              return next;
+            })
+          }
         />
       )}
+
+      {/* Left-side Floating Graph Intelligence Chatbot */}
+      <ChatPanel
+        open={chatOpen}
+        datasetId={activeDatasetId}
+        selectedNodeLabel={selected?.kind === "node" ? selected.node.label : null}
+        selectedNodeId={selected?.kind === "node" ? selected.node.id : null}
+        onClose={() => setChatOpen(false)}
+        onFocusNode={(nodeId) => {
+          const target =
+            visibleGraph.nodes.find((n) => n.id === nodeId) ??
+            graphData?.nodes.find((n) => n.id === nodeId);
+          if (target) {
+            handleJumpToNode(target);
+          } else {
+            graphRef.current?.focusNode(nodeId);
+          }
+        }}
+        onHighlightNodes={(nodeIds) => {
+          if (nodeIds.length === 0) return;
+          const idSet = new Set(nodeIds);
+          const edgeIds = visibleGraph.edges
+            .filter((e) => idSet.has(e.source_id) && idSet.has(e.target_id))
+            .map((e) => e.id);
+          setTrace({
+            root_node_id: nodeIds[0],
+            direction: "both",
+            max_depth: 1,
+            node_ids: nodeIds,
+            edge_ids: edgeIds,
+            upstream_node_ids: [],
+            downstream_node_ids: [],
+          });
+          if (nodeIds.length === 1) {
+            const single =
+              visibleGraph.nodes.find((n) => n.id === nodeIds[0]) ??
+              graphData?.nodes.find((n) => n.id === nodeIds[0]);
+            if (single) handleJumpToNode(single);
+          } else {
+            graphRef.current?.fit();
+          }
+        }}
+      />
 
       {/* Left-side Floating GS1 Traceability & Missing Data Gaps Panel */}
       {auditOpen && (

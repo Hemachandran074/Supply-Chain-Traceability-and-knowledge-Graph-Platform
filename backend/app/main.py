@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from neo4j.exceptions import ServiceUnavailable, SessionExpired
 
 from app.api.routes import router as graph_router
+from app.api.chat_routes import router as chat_router
 from app.config import get_settings
 from app.db.neo4j_client import Neo4jClient
 from app.domain.models import (
@@ -49,6 +50,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(graph_router)
+    app.include_router(chat_router)
 
     @app.exception_handler(ServiceUnavailable)
     @app.exception_handler(SessionExpired)
