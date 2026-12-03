@@ -1,5 +1,5 @@
 {
-  "schema_retrieved_at": "2026-12-03T06:29:01.572044+00:00",
+  "schema_retrieved_at": "2026-12-03T16:16:48.076528+00:00",
   "database": "3d1ffc1d",
   "neo4j_version": "5.27-aura",
   "cypher_versions": [
@@ -8,10 +8,10 @@
   ],
   "value": {
     "Organization": {
-      "count": 47,
+      "count": 51,
       "relationships": {
         "SUPPLIES": {
-          "count": 37,
+          "count": 42,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -89,12 +89,12 @@
           "direction": "out",
           "labels": [
             "Organization",
-            "Material",
-            "Product"
+            "Product",
+            "Material"
           ]
         },
         "DELIVERED_TO": {
-          "count": 4,
+          "count": 5,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -175,7 +175,7 @@
           ]
         },
         "PERFORMED_BY": {
-          "count": 46,
+          "count": 52,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -346,10 +346,10 @@
       "labels": []
     },
     "ActivityEvent": {
-      "count": 47,
+      "count": 53,
       "relationships": {
         "PRODUCES": {
-          "count": 23,
+          "count": 25,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -426,12 +426,12 @@
           },
           "direction": "out",
           "labels": [
-            "Material",
-            "Product"
+            "Product",
+            "Material"
           ]
         },
         "PERFORMED_BY": {
-          "count": 46,
+          "count": 52,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -593,7 +593,7 @@
           ]
         },
         "NEXT_STAGE": {
-          "count": 23,
+          "count": 29,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -607,15 +607,15 @@
               "array": true,
               "indexed": false
             },
-            "source_row": {
-              "existence": false,
-              "type": "INTEGER",
-              "array": false,
-              "indexed": false
-            },
             "notes": {
               "existence": false,
               "type": "STRING",
+              "array": false,
+              "indexed": false
+            },
+            "source_row": {
+              "existence": false,
+              "type": "INTEGER",
               "array": false,
               "indexed": false
             },
@@ -674,7 +674,7 @@
           ]
         },
         "OCCURRED_AT": {
-          "count": 15,
+          "count": 21,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -755,7 +755,7 @@
           ]
         },
         "DESTINED_FOR": {
-          "count": 9,
+          "count": 11,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -836,7 +836,7 @@
           ]
         },
         "FED_INTO": {
-          "count": 22,
+          "count": 25,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -918,7 +918,7 @@
           ]
         },
         "USES_SHIPMENT": {
-          "count": 31,
+          "count": 34,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1083,10 +1083,10 @@
       "labels": []
     },
     "Product": {
-      "count": 8,
+      "count": 10,
       "relationships": {
         "FED_INTO": {
-          "count": 23,
+          "count": 31,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1167,7 +1167,7 @@
           ]
         },
         "SUPPLIES": {
-          "count": 37,
+          "count": 42,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1248,7 +1248,7 @@
           ]
         },
         "PRODUCES": {
-          "count": 23,
+          "count": 25,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1407,10 +1407,10 @@
       "labels": []
     },
     "Shipment": {
-      "count": 29,
+      "count": 30,
       "relationships": {
         "DESTINED_FOR": {
-          "count": 7,
+          "count": 8,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1491,7 +1491,7 @@
           ]
         },
         "DELIVERED_TO": {
-          "count": 15,
+          "count": 17,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1572,7 +1572,7 @@
           ]
         },
         "DISPATCHES": {
-          "count": 7,
+          "count": 8,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1653,7 +1653,7 @@
           ]
         },
         "USES_SHIPMENT": {
-          "count": 31,
+          "count": 34,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1812,10 +1812,10 @@
       "labels": []
     },
     "Material": {
-      "count": 14,
+      "count": 17,
       "relationships": {
         "FED_INTO": {
-          "count": 22,
+          "count": 25,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1896,7 +1896,7 @@
           ]
         },
         "SUPPLIES": {
-          "count": 37,
+          "count": 42,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -1977,7 +1977,7 @@
           ]
         },
         "PRODUCES": {
-          "count": 23,
+          "count": 25,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -2136,10 +2136,10 @@
       "labels": []
     },
     "Facility": {
-      "count": 13,
+      "count": 17,
       "relationships": {
         "DISPATCHES": {
-          "count": 7,
+          "count": 8,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -2220,7 +2220,7 @@
           ]
         },
         "DESTINED_FOR": {
-          "count": 7,
+          "count": 8,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -2302,7 +2302,7 @@
           ]
         },
         "OCCURRED_AT": {
-          "count": 15,
+          "count": 21,
           "properties": {
             "properties_json": {
               "existence": false,
@@ -2474,7 +2474,7 @@
     },
     "PRODUCES": {
       "type": "relationship",
-      "count": 23,
+      "count": 25,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2552,7 +2552,7 @@
     },
     "PERFORMED_BY": {
       "type": "relationship",
-      "count": 46,
+      "count": 52,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2630,7 +2630,7 @@
     },
     "DELIVERED_TO": {
       "type": "relationship",
-      "count": 34,
+      "count": 37,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2708,7 +2708,7 @@
     },
     "NEXT_STAGE": {
       "type": "relationship",
-      "count": 23,
+      "count": 29,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2722,15 +2722,15 @@
           "array": true,
           "indexed": false
         },
-        "source_row": {
-          "existence": false,
-          "type": "INTEGER",
-          "array": false,
-          "indexed": false
-        },
         "notes": {
           "existence": false,
           "type": "STRING",
+          "array": false,
+          "indexed": false
+        },
+        "source_row": {
+          "existence": false,
+          "type": "INTEGER",
           "array": false,
           "indexed": false
         },
@@ -2786,7 +2786,7 @@
     },
     "SUPPLIES": {
       "type": "relationship",
-      "count": 37,
+      "count": 42,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2864,7 +2864,7 @@
     },
     "DESTINED_FOR": {
       "type": "relationship",
-      "count": 16,
+      "count": 19,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -2942,7 +2942,7 @@
     },
     "DISPATCHES": {
       "type": "relationship",
-      "count": 7,
+      "count": 8,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -3020,7 +3020,7 @@
     },
     "OCCURRED_AT": {
       "type": "relationship",
-      "count": 15,
+      "count": 21,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -3098,7 +3098,7 @@
     },
     "FED_INTO": {
       "type": "relationship",
-      "count": 45,
+      "count": 56,
       "properties": {
         "properties_json": {
           "existence": false,
@@ -3176,7 +3176,7 @@
     },
     "USES_SHIPMENT": {
       "type": "relationship",
-      "count": 31,
+      "count": 34,
       "properties": {
         "properties_json": {
           "existence": false,

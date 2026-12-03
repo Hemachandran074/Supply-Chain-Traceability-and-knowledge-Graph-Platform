@@ -9,6 +9,19 @@ import type {
   UploadResponse,
 } from "./types";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
+function apiPath(path: string): string {
+  return API_BASE_URL ? `${API_BASE_URL}${path}` : path;
+}
+
+function buildApiUrl(path: string): URL {
+  if (API_BASE_URL) {
+    return new URL(`${API_BASE_URL}${path}`);
+  }
+  return new URL(path, window.location.origin);
+}
+
 async function handleJson<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
@@ -28,7 +41,7 @@ async function handleJson<T>(res: Response): Promise<T> {
 }
 
 export async function fetchDatasets(): Promise<DatasetSummary[]> {
-  const res = await fetch("/api/datasets");
+  const res = await fetch(apiPath("/api/datasets"));
   return handleJson<DatasetSummary[]>(res);
 }
 
@@ -36,7 +49,7 @@ export async function fetchGraph(params?: {
   datasetId?: string | null;
   nodeTypes?: string[];
 }): Promise<CanonicalGraphResponse> {
-  const url = new URL("/api/graph", window.location.origin);
+  const url = buildApiUrl("/api/graph");
   if (params?.datasetId) {
     url.searchParams.set("dataset_id", params.datasetId);
   }
@@ -61,7 +74,7 @@ export async function uploadDataset(params: {
   }
   form.append("replace", String(params.replace ?? true));
 
-  const res = await fetch("/api/upload", {
+  const res = await fetch(apiPath("/api/upload"), {
     method: "POST",
     body: form,
   });
@@ -90,7 +103,7 @@ export async function uploadLinkedDatasets(params: {
     form.append("max_event_rows", String(params.maxEventRows));
   }
 
-  const res = await fetch("/api/upload/linked", {
+  const res = await fetch(apiPath("/api/upload/linked"), {
     method: "POST",
     body: form,
   });
@@ -103,14 +116,14 @@ export async function seedSampleDataset(
     | "ev_battery_supply_chain.csv"
     | "laptop_gs1_linked",
 ): Promise<UploadResponse> {
-  const url = new URL("/api/datasets/seed-sample", window.location.origin);
+  const url = buildApiUrl("/api/datasets/seed-sample");
   url.searchParams.set("sample_name", sampleName);
   const res = await fetch(url.toString(), { method: "POST" });
   return handleJson<UploadResponse>(res);
 }
 
 export async function deleteDataset(datasetId: string): Promise<void> {
-  const res = await fetch(`/api/datasets/${encodeURIComponent(datasetId)}`, {
+  const res = await fetch(apiPath(`/api/datasets/${encodeURIComponent(datasetId)}`), {
     method: "DELETE",
   });
   await handleJson<unknown>(res);
@@ -121,10 +134,7 @@ export async function traceNode(
   direction: "upstream" | "downstream" | "both",
   datasetId?: string | null,
 ): Promise<TraceResponse> {
-  const url = new URL(
-    `/api/trace/${encodeURIComponent(nodeId)}`,
-    window.location.origin,
-  );
+  const url = buildApiUrl(`/api/trace/${encodeURIComponent(nodeId)}`);
   url.searchParams.set("direction", direction);
   if (datasetId) {
     url.searchParams.set("dataset_id", datasetId);
@@ -136,11 +146,11 @@ export async function traceNode(
 export function getTemplateDownloadUrl(
   kind: "combined" | "master" | "event" = "combined",
 ): string {
-  return `/api/template?kind=${kind}`;
+  return apiPath(`/api/template?kind=${kind}`);
 }
 
 export async function fetchChatStatus(): Promise<ChatStatusResponse> {
-  const res = await fetch("/api/chat/status");
+  const res = await fetch(apiPath("/api/chat/status"));
   return handleJson<ChatStatusResponse>(res);
 }
 
@@ -151,7 +161,7 @@ export async function askGraphChat(params: {
   history?: ChatTurn[];
   llmConfig?: ChatLLMOverride | null;
 }): Promise<ChatResponse> {
-  const res = await fetch("/api/chat/ask", {
+  const res = await fetch(apiPath("/api/chat/ask"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

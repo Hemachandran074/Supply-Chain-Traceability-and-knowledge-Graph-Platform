@@ -188,3 +188,15 @@ cd frontend
 npm run build
 ```
 Runs `tsc -b && vite build` to verify TypeScript strict compilation and bundle generation (`dist/`).
+
+---
+
+## Deployment (Render + Vercel)
+
+### 1. Backend on Render (FastAPI)
+- Uses [render.yaml](render.yaml) (`rootDir: backend`, `buildCommand: pip install -r requirements.txt`, `startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `healthCheckPath: /api/health`).
+- Set environment variables in Render (`NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`, `CORS_ORIGINS`, `CORS_ORIGIN_REGEX`, and optionally an LLM key such as `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`).
+
+### 2. Frontend on Vercel (React + Vite)
+- Import the repository in Vercel with **Root Directory** set to `frontend` (configured by [frontend/vercel.json](frontend/vercel.json)).
+- Add environment variable `VITE_API_BASE_URL` pointing to your live Render URL (e.g. `https://supplychainkg-api.onrender.com`).
