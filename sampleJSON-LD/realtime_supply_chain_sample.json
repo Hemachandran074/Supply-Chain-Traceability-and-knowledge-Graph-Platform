@@ -1,0 +1,337 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-12-03T20:50:00.000+05:30",
+  "sender": "urn:epc:id:pgln:6908881.00001",
+  "receiver": "urn:epc:id:pgln:4099881.00004",
+  "instanceIdentifier": "RT-20261203-001",
+  "epcisHeader": {
+    "epcisMasterData": {
+      "vocabularyList": [
+        {
+          "type": "urn:epcglobal:epcis:vtype:Party",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:pgln:6908881.00001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Fujian Cellworks Energy Ltd" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Battery Cell Manufacturer" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:6908882.00002",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Yangshan Marine Logistics" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "International Freight Carrier" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:5280001.00003",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Europort Cold-Tech Terminals" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Port Customs & Warehouse Operator" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "NL" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:4099881.00004",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Bavaria eMobility Assembly GmbH" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "OEM Vehicle Manufacturer" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "DE" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:BusinessLocation",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:sgln:6908881.10001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Ningde Gigafactory Line 3" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "Cell Manufacturing Plant" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Ningde" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "26.6657" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "119.5479" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:6908882.20001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Shanghai Yangshan Automated Terminal" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "Export Seaport Terminal" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Shanghai" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "30.6264" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "122.0650" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:5280001.30001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Rotterdam Maasvlakte Gateway" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "Import Port Warehouse" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Rotterdam" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "NL" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "51.9490" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "4.1450" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:4099881.40001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Munich Final Staging Annex" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "OEM Receiving Dock" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Munich" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "DE" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:EPCClass",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:class:lgtin:6908881.011001.LFP-20261203A",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "LFP Cathode Active Material (Lot 1203A)" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" },
+                { "id": "urn:epcglobal:cbv:mda#category", "attribute": "Cathode Chemistry" }
+              ]
+            },
+            {
+              "id": "urn:epc:class:lgtin:6908881.011002.ELX-20261203B",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "LiPF6 Electrolyte Formulation (Lot 1203B)" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" },
+                { "id": "urn:epcglobal:cbv:mda#category", "attribute": "Electrolyte" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgtin:6908881.077001.MOD-901",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "800V EV Battery Module #MOD-901" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Product" },
+                { "id": "urn:epcglobal:cbv:mda#brand", "attribute": "CellworksVolt" },
+                { "id": "urn:epcglobal:cbv:mda#gtin", "attribute": "06908881077001" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgtin:6908881.077001.MOD-902",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "800V EV Battery Module #MOD-902" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Product" },
+                { "id": "urn:epcglobal:cbv:mda#brand", "attribute": "CellworksVolt" },
+                { "id": "urn:epcglobal:cbv:mda#gtin", "attribute": "06908881077001" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:giai:6908882.7701",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "IoT Thermal & Shock Tracker #7701" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" },
+                { "id": "urn:epcglobal:cbv:mda#category", "attribute": "Telemetry Sensor" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sscc:6908881.9900002026",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Hazmat ISO Battery Crate SSCC-2026" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "TransformationEvent",
+        "eventTime": "2026-12-03T06:15:00.000Z",
+        "eventTimeZoneOffset": "+08:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000001",
+        "certificationInfo": "https://un38-3.battery-cert.example.org/cert/CW-2026-991",
+        "inputQuantityList": [
+          { "epcClass": "urn:epc:class:lgtin:6908881.011001.LFP-20261203A", "quantity": 180.0, "uom": "KGM" },
+          { "epcClass": "urn:epc:class:lgtin:6908881.011002.ELX-20261203B", "quantity": 42.5, "uom": "LTR" }
+        ],
+        "outputEPCList": [
+          "urn:epc:id:sgtin:6908881.077001.MOD-901",
+          "urn:epc:id:sgtin:6908881.077001.MOD-902"
+        ],
+        "transformationID": "urn:epc:id:gdti:6908881.12030.BATCH900",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "readPoint": { "id": "urn:epc:id:sgln:6908881.10001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:6908881.10001.0" },
+        "bizTransactionList": [
+          { "type": "prodorder", "bizTransaction": "urn:epc:id:gdti:6908881.00001.WO-20261203" }
+        ],
+        "sourceList": [
+          { "type": "owning_party", "source": "urn:epc:id:pgln:6908881.00001" }
+        ],
+        "ilmd": {
+          "cbvmda:lotNumber": "CW-800V-261203",
+          "cbvmda:countryOfOrigin": "CN",
+          "cbvmda:netWeight": "48.5",
+          "cbvmda:grossWeight": "54.0"
+        },
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-12-03T08:20:00.000Z",
+        "eventTimeZoneOffset": "+08:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000002",
+        "certificationInfo": "https://un38-3.battery-cert.example.org/qa/QA-2026-1203",
+        "epcList": [
+          "urn:epc:id:sgtin:6908881.077001.MOD-901",
+          "urn:epc:id:sgtin:6908881.077001.MOD-902"
+        ],
+        "action": "OBSERVE",
+        "bizStep": "inspecting",
+        "disposition": "sellable_accessible",
+        "readPoint": { "id": "urn:epc:id:sgln:6908881.10001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:6908881.10001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6908881.00001" }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-12-03T08:19:30.000Z",
+              "deviceID": "urn:epc:id:giai:6908881.4100"
+            },
+            "sensorReport": [
+              { "type": "Temperature", "value": 21.8, "uom": "CEL" },
+              { "type": "RelativeHumidity", "value": 36.5, "uom": "A93" }
+            ]
+          }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-12-03T09:50:00.000Z",
+        "eventTimeZoneOffset": "+08:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000003",
+        "parentID": "urn:epc:id:sscc:6908881.9900002026",
+        "childEPCs": [
+          "urn:epc:id:sgtin:6908881.077001.MOD-901",
+          "urn:epc:id:sgtin:6908881.077001.MOD-902"
+        ],
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "in_progress",
+        "readPoint": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6908882.00002" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "AssociationEvent",
+        "eventTime": "2026-12-03T10:15:00.000Z",
+        "eventTimeZoneOffset": "+08:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000004",
+        "parentID": "urn:epc:id:sscc:6908881.9900002026",
+        "childEPCs": [
+          "urn:epc:id:giai:6908882.7701"
+        ],
+        "action": "ADD",
+        "bizStep": "assembling",
+        "disposition": "active",
+        "readPoint": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6908882.00002" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "TransactionEvent",
+        "eventTime": "2026-12-03T12:10:00.000Z",
+        "eventTimeZoneOffset": "+08:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000005",
+        "parentID": "urn:epc:id:sscc:6908881.9900002026",
+        "epcList": [
+          "urn:epc:id:sgtin:6908881.077001.MOD-901",
+          "urn:epc:id:sgtin:6908881.077001.MOD-902"
+        ],
+        "action": "ADD",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "readPoint": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:6908882.20001.0" },
+        "bizTransactionList": [
+          { "type": "po", "bizTransaction": "urn:epc:id:gdti:4099881.00001.PO-88421" },
+          { "type": "desadv", "bizTransaction": "urn:epc:id:gdti:6908882.00001.ASN-9910" }
+        ],
+        "sourceList": [
+          { "type": "location", "source": "urn:epc:id:sgln:6908882.20001.0" },
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6908882.00002" }
+        ],
+        "destinationList": [
+          { "type": "location", "destination": "urn:epc:id:sgln:5280001.30001.0" },
+          { "type": "possessing_party", "destination": "urn:epc:id:pgln:5280001.00003" }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-12-03T12:08:00.000Z",
+              "deviceID": "urn:epc:id:giai:6908882.7701"
+            },
+            "sensorReport": [
+              { "type": "Temperature", "value": 19.4, "minValue": 18.0, "maxValue": 22.1, "uom": "CEL" },
+              { "type": "Shock", "value": 0.3, "uom": "G98" }
+            ]
+          }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-12-03T15:18:00.000Z",
+        "eventTimeZoneOffset": "+01:00",
+        "eventID": "urn:uuid:dec02026-1203-4001-9001-000000000006",
+        "epcList": [
+          "urn:epc:id:sgtin:6908881.077001.MOD-901",
+          "urn:epc:id:sgtin:6908881.077001.MOD-902"
+        ],
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "readPoint": { "id": "urn:epc:id:sgln:5280001.30001.0" },
+        "bizLocation": { "id": "urn:epc:id:sgln:5280001.30001.0" },
+        "sourceList": [
+          { "type": "location", "source": "urn:epc:id:sgln:5280001.30001.0" },
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:5280001.00003" }
+        ],
+        "destinationList": [
+          { "type": "location", "destination": "urn:epc:id:sgln:4099881.40001.0" },
+          { "type": "owning_party", "destination": "urn:epc:id:pgln:4099881.00004" }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-12-03T15:17:45.000Z",
+              "deviceID": "urn:epc:id:giai:6908882.7701"
+            },
+            "sensorReport": [
+              { "type": "Temperature", "value": 16.2, "uom": "CEL" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -138,6 +138,15 @@ Sample fixtures in `backend/samples/` can be loaded directly from the **Upload**
 | Cold-Chain Biologics EPCIS 2.0 | End-to-End `.jsonld` (5 Event Types + Master Vocab) | `backend/samples/epcis_cold_chain_traceability.jsonld` |
 | Multi-Tier Laptop EPCIS 2.0 | `.jsonld` with CBV URNs & Missing-Location Gaps | `backend/samples/epcis_laptop_multi_tier_traceability.jsonld` |
 | Official `gs1/EPCIS` Repository Fixtures | 5 Full-Field Reference `.jsonld` Payloads | `backend/samples/epcis_official/` |
+| Near-Real-Time EV Module EPCIS Sample | Upload-Ready EPCIS 2.0 `.json` Test Scenario | `sampleJSON-LD/realtime_supply_chain_sample.json` |
+
+### Why Live Real-Time Enterprise Data Is Not Included
+
+This repository uses **official GS1 EPCIS 2.0 schema fixtures and synthetic/near-real-time test datasets** rather than live production supply-chain streams for three main reasons:
+
+1. **Commercial Confidentiality & NDA Restrictions:** Live multi-tier supply-chain data reveals supplier networks, sourcing volumes, serialized lot movements (SGTIN/SSCC), transit lanes, and customer deliveries that companies keep strictly confidential.
+2. **Data Privacy & Security Compliance:** Production ERP, WMS, and TMS event feeds frequently carry partner contracts, shipment tracking identifiers, and facility metadata that cannot be shared publicly in an open repository.
+3. **File-Based Capture Scope (No Live Broker Attached):** This setup does not connect to a live corporate ERP, MQTT/Kafka telemetry bus, or external EPCIS capture server. Instead, SupplyChainKG validates the full ingestion and Neo4j graph pipeline using realistic file-based fixtures—and its parser (`/api/upload`, `/api/upload/linked`, `parse_epcis_json`) accepts genuine enterprise exports directly whenever real feeds are supplied.
 
 Download starter CSV templates directly from:
 - `GET /api/template?kind=master`
