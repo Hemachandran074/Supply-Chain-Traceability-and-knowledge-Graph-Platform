@@ -218,8 +218,8 @@ export function TopBar({
           type="button"
           className={`btn ${auditOpen ? "active" : "btn-surface"}`}
           onClick={onToggleAudit}
-          title="View GS1 Event Matrix & Missing Data Gaps"
-          aria-label="Toggle Data Gaps & GS1 Audit"
+          title="View Operational Event Log & Visibility Gaps"
+          aria-label="Toggle Visibility & Gap Audit"
         >
           <AlertTriangle
             size={13}

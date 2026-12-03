@@ -1,0 +1,170 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-04-12T10:00:00.000Z",
+  "epcisHeader": {
+    "epcisMasterData": {
+      "vocabularyList": [
+        {
+          "type": "urn:epcglobal:epcis:vtype:Party",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:pgln:6901111.00001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Suzhou Display Optronics" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Tier 1 Component Supplier" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:6902222.00002",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Kunshan Laptop ODM Assembly" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Contract Manufacturer" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:8710000.00003",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "EuroTech Retail BV" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "European Retailer" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "NL" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:BusinessLocation",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:sgln:6902222.10001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Kunshan Final Assembly Campus" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Kunshan" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CN" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "31.3856" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "120.9807" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:8710000.50001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Rotterdam Bonded Customs Depot" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Rotterdam" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "NL" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:EPCClass",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:class:lgtin:6901111.055001.LOT-OLED-26",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "14-inch OLED Display Panel Lot" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" }
+              ]
+            },
+            {
+              "id": "urn:epc:class:lgtin:6901111.055002.LOT-BAT-99",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "72Wh Li-Ion Battery Pack Lot" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgtin:6902222.088801.LAP-001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Ultrabook Pro 14 (SN LAP-001)" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Product" },
+                { "id": "urn:epcglobal:cbv:mda#gtin", "attribute": "06902222088801" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sscc:6902222.7700000012",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Air Freight Pallet SSCC-7712" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventID": "urn:uuid:22222222-2222-4222-8222-000000000001",
+        "eventTime": "2026-04-01T09:00:00.000Z",
+        "action": "ADD",
+        "bizStep": "urn:epcglobal:cbv:bizstep:commissioning",
+        "disposition": "urn:epcglobal:cbv:disp:active",
+        "quantityList": [
+          { "epcClass": "urn:epc:class:lgtin:6901111.055001.LOT-OLED-26", "quantity": 500, "uom": "EA" }
+        ],
+        "sourceList": [
+          { "type": "owning_party", "source": "urn:epc:id:pgln:6901111.00001" }
+        ]
+      },
+      {
+        "type": "TransformationEvent",
+        "eventID": "urn:uuid:22222222-2222-4222-8222-000000000002",
+        "eventTime": "2026-04-03T13:20:00.000Z",
+        "bizStep": "https://ns.gs1.org/cbv/BizStep-commissioning",
+        "bizLocation": { "id": "urn:epc:id:sgln:6902222.10001.0" },
+        "inputQuantityList": [
+          { "epcClass": "urn:epc:class:lgtin:6901111.055001.LOT-OLED-26", "quantity": 1, "uom": "EA" },
+          { "epcClass": "urn:epc:class:lgtin:6901111.055002.LOT-BAT-99", "quantity": 1, "uom": "EA" }
+        ],
+        "outputEPCList": [
+          "urn:epc:id:sgtin:6902222.088801.LAP-001"
+        ],
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6902222.00002" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "TransactionEvent",
+        "eventID": "urn:uuid:22222222-2222-4222-8222-000000000003",
+        "eventTime": "2026-04-05T17:45:00.000Z",
+        "action": "ADD",
+        "bizStep": "shipping",
+        "parentID": "urn:epc:id:sscc:6902222.7700000012",
+        "epcList": [
+          "urn:epc:id:sgtin:6902222.088801.LAP-001"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:6902222.10001.0" },
+        "sourceList": [
+          { "type": "location", "source": "urn:epc:id:sgln:6902222.10001.0" },
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:6902222.00002" }
+        ],
+        "destinationList": [
+          { "type": "location", "destination": "urn:epc:id:sgln:8710000.50001.0" },
+          { "type": "owning_party", "destination": "urn:epc:id:pgln:8710000.00003" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventID": "urn:uuid:22222222-2222-4222-8222-000000000004",
+        "eventTime": "2026-04-10T11:30:00.000Z",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "epcList": [
+          "urn:epc:id:sgtin:6902222.088801.LAP-001"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:8710000.50001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:8710000.00003" }
+        ]
+      }
+    ]
+  }
+}

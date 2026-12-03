@@ -87,6 +87,11 @@ def parse_json_payload(content: bytes, filename: str) -> tuple[str, Any]:
         return "records", rows
 
     parsed = json.loads(stripped)
+    from app.ingestion.epcis_parser import is_epcis_payload
+
+    if is_epcis_payload(parsed):
+        return "epcis", parsed
+
     if isinstance(parsed, list):
         return "records", [r for r in parsed if isinstance(r, dict)]
 

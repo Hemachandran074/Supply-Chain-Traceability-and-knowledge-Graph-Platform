@@ -1,0 +1,260 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-03-10T18:00:00.000Z",
+  "epcisHeader": {
+    "epcisMasterData": {
+      "vocabularyList": [
+        {
+          "type": "urn:epcglobal:epcis:vtype:Party",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:pgln:7612345.00001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Helvetia Biologics AG" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Biopharma Manufacturer" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CH" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:4012345.00002",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Rhein Cold-Chain Logistics" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "GDP Cold-Chain Carrier" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "DE" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:pgln:0614141.00003",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Baystate Medical Center" },
+                { "id": "urn:epcglobal:cbv:mda#role", "attribute": "Hospital Pharmacy" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "US" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:BusinessLocation",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:id:sgln:7612345.10001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Basel Sterile Fill-Finish Plant" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "GMP Biologics Plant" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Basel" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "CH" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "47.5596" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "7.5886" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:4012345.20001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Frankfurt Perishable Air Hub" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "Cold Air Gateway" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Frankfurt" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "DE" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "50.0379" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "8.5622" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgln:0614141.30001.0",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Boston Cold Distribution Vault" },
+                { "id": "urn:epcglobal:cbv:mda#siteType", "attribute": "Regional Cold Depot" },
+                { "id": "urn:epcglobal:cbv:mda#city", "attribute": "Boston" },
+                { "id": "urn:epcglobal:cbv:mda#countryCode", "attribute": "US" },
+                { "id": "urn:epcglobal:cbv:mda#latitude", "attribute": "42.3601" },
+                { "id": "urn:epcglobal:cbv:mda#longitude", "attribute": "-71.0589" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "urn:epcglobal:epcis:vtype:EPCClass",
+          "vocabularyElementList": [
+            {
+              "id": "urn:epc:class:lgtin:7612345.010101.LOT-API-88",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "mRNA Antigen Bulk Solution (Lot 88)" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" },
+                { "id": "urn:epcglobal:cbv:mda#category", "attribute": "Active Biologic" }
+              ]
+            },
+            {
+              "id": "urn:epc:class:lgtin:7612345.010102.LOT-LNP-14",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Lipid Nanoparticle Carrier Excipient" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" },
+                { "id": "urn:epcglobal:cbv:mda#category", "attribute": "Excipient" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgtin:7612345.090001.1001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "mRNA-Vax 10-Dose Vial Box #1001" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Product" },
+                { "id": "urn:epcglobal:cbv:mda#brand", "attribute": "HelvetiaVax" },
+                { "id": "urn:epcglobal:cbv:mda#gtin", "attribute": "07612345090001" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sgtin:7612345.090001.1002",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "mRNA-Vax 10-Dose Vial Box #1002" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Product" },
+                { "id": "urn:epcglobal:cbv:mda#brand", "attribute": "HelvetiaVax" },
+                { "id": "urn:epcglobal:cbv:mda#gtin", "attribute": "07612345090001" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:giai:4012345.9001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "Smart Cryo Telemetry Logger #9001" },
+                { "id": "urn:epcglobal:cbv:mda#itemType", "attribute": "Material" }
+              ]
+            },
+            {
+              "id": "urn:epc:id:sscc:7612345.8800000001",
+              "attributes": [
+                { "id": "urn:epcglobal:cbv:mda#name", "attribute": "GDP Cryo Pallet SSCC-8801" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "TransformationEvent",
+        "eventID": "urn:uuid:11111111-1111-4111-8111-000000000001",
+        "eventTime": "2026-03-01T08:30:00.000Z",
+        "eventTimeZoneOffset": "+01:00",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "bizLocation": { "id": "urn:epc:id:sgln:7612345.10001.0" },
+        "inputQuantityList": [
+          { "epcClass": "urn:epc:class:lgtin:7612345.010101.LOT-API-88", "quantity": 12.5, "uom": "LTR" },
+          { "epcClass": "urn:epc:class:lgtin:7612345.010102.LOT-LNP-14", "quantity": 4.2, "uom": "LTR" }
+        ],
+        "outputEPCList": [
+          "urn:epc:id:sgtin:7612345.090001.1001",
+          "urn:epc:id:sgtin:7612345.090001.1002"
+        ],
+        "sourceList": [
+          { "type": "owning_party", "source": "urn:epc:id:pgln:7612345.00001" }
+        ],
+        "ilmd": {
+          "cbvmda:lotNumber": "HVX-2026-03A",
+          "cbvmda:countryOfOrigin": "CH"
+        },
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "urn:uuid:11111111-1111-4111-8111-000000000002",
+        "eventTime": "2026-03-01T14:00:00.000Z",
+        "eventTimeZoneOffset": "+01:00",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "in_progress",
+        "parentID": "urn:epc:id:sscc:7612345.8800000001",
+        "childEPCs": [
+          "urn:epc:id:sgtin:7612345.090001.1001",
+          "urn:epc:id:sgtin:7612345.090001.1002"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:7612345.10001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:7612345.00001" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "AssociationEvent",
+        "eventID": "urn:uuid:11111111-1111-4111-8111-000000000003",
+        "eventTime": "2026-03-01T15:10:00.000Z",
+        "eventTimeZoneOffset": "+01:00",
+        "action": "ADD",
+        "bizStep": "assembling",
+        "disposition": "active",
+        "parentID": "urn:epc:id:sscc:7612345.8800000001",
+        "childEPCs": [
+          "urn:epc:id:giai:4012345.9001"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:7612345.10001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:4012345.00002" }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "TransactionEvent",
+        "eventID": "urn:uuid:11111111-1111-4111-8111-000000000004",
+        "eventTime": "2026-03-02T06:00:00.000Z",
+        "eventTimeZoneOffset": "+01:00",
+        "action": "ADD",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "parentID": "urn:epc:id:sscc:7612345.8800000001",
+        "epcList": [
+          "urn:epc:id:sgtin:7612345.090001.1001",
+          "urn:epc:id:sgtin:7612345.090001.1002"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:4012345.20001.0" },
+        "bizTransactionList": [
+          { "type": "desadv", "bizTransaction": "urn:epc:id:gdti:4012345.00001.DESADV-772" }
+        ],
+        "sourceList": [
+          { "type": "location", "source": "urn:epc:id:sgln:4012345.20001.0" },
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:4012345.00002" }
+        ],
+        "destinationList": [
+          { "type": "location", "destination": "urn:epc:id:sgln:0614141.30001.0" },
+          { "type": "owning_party", "destination": "urn:epc:id:pgln:0614141.00003" }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": { "deviceID": "urn:epc:id:giai:4012345.9001" },
+            "sensorReport": [
+              { "type": "Temperature", "value": 4.1, "minValue": 2.3, "maxValue": 4.8, "uom": "CEL" }
+            ]
+          }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventID": "urn:uuid:11111111-1111-4111-8111-000000000005",
+        "eventTime": "2026-03-04T10:15:00.000Z",
+        "eventTimeZoneOffset": "-05:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "sellable_accessible",
+        "epcList": [
+          "urn:epc:id:sgtin:7612345.090001.1001",
+          "urn:epc:id:sgtin:7612345.090001.1002"
+        ],
+        "bizLocation": { "id": "urn:epc:id:sgln:0614141.30001.0" },
+        "sourceList": [
+          { "type": "possessing_party", "source": "urn:epc:id:pgln:0614141.00003" }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": { "deviceID": "urn:epc:id:giai:4012345.9001" },
+            "sensorReport": [
+              { "type": "Temperature", "value": 3.8, "uom": "CEL" }
+            ]
+          }
+        ],
+        "persistentDisposition": { "set": ["completeness_verified"] }
+      }
+    ]
+  }
+}

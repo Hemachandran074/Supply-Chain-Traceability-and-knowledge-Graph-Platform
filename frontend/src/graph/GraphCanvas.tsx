@@ -10,6 +10,10 @@ import type {
   ThemeMode,
   TraceResponse,
 } from "../domain/types";
+import {
+  formatOperationalEdgeLabel,
+  formatOperationalNodeLabel,
+} from "../domain/operationalLabels";
 import { NODE_META } from "../domain/types";
 import { getNodeIconUri } from "./nodeIcons";
 
@@ -332,7 +336,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
           group: "nodes" as const,
           data: {
             id: node.id,
-            shortLabel: node.label,
+            shortLabel: formatOperationalNodeLabel(node),
             nodeType: node.node_type,
             color: NODE_META[node.node_type].color,
             confidence: node.provenance.confidence,
@@ -345,7 +349,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(
             id: edge.id,
             source: edge.source_id,
             target: edge.target_id,
-            label: edge.label ?? edge.edge_type,
+            label: formatOperationalEdgeLabel(edge),
           },
         })),
       ];

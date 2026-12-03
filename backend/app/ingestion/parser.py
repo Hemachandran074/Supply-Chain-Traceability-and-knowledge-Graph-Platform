@@ -263,18 +263,18 @@ def _load_dataframe(content: bytes, filename: str) -> pd.DataFrame:
         df = pd.read_csv(cleaned_buf, dtype=str, keep_default_na=False, index_col=False)
     elif ext in {".xlsx", ".xls"}:
         df = pd.read_excel(io.BytesIO(content), dtype=str, keep_default_na=False)
-    elif ext in {".json", ".jsonl"}:
+    elif ext in {".json", ".jsonl", ".jsonld"}:
         from app.ingestion.generic_mapper import normalize_records_to_df, parse_json_payload
 
         shape, payload = parse_json_payload(content, filename)
         if shape != "records":
             raise ValueError(
-                "Multi-section or graph JSON payload should be handled by generic JSON parser."
+                "Multi-section, EPCIS, or graph JSON payload should be handled by JSON/EPCIS parser."
             )
         return normalize_records_to_df(payload)
     else:
         raise ValueError(
-            f"Unsupported file extension '{ext}'. Upload a .csv, .xlsx, .xls, .json, or .jsonl file."
+            f"Unsupported file extension '{ext}'. Upload a .csv, .xlsx, .xls, .json, .jsonld, or .jsonl file."
         )
     df.columns = [re.sub(r"[\s\-]+", "_", str(c).strip().lower()) for c in df.columns]
     return df
@@ -351,7 +351,8 @@ def parse_supply_chain_file(
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "uploaded-dataset")
     ext = Path(filename).suffix.lower()
 
-    if ext in {".json", ".jsonl"}:
+    if ext in {".json", ".jsonl", ".jsonld"}:
+        from app.ingestion.epcis_parser import parse_epcis_json
         from app.ingestion.generic_mapper import (
             normalize_records_to_df,
             parse_generic_dataframe,
@@ -361,6 +362,8 @@ def parse_supply_chain_file(
         from app.ingestion.gs1_parser import merge_parsed_bundles
 
         shape, payload = parse_json_payload(content, filename)
+        if shape == "epcis":
+            return parse_epcis_json(payload, filename, resolved_dataset_id, max_events=300)
         if shape == "graph":
             return parse_generic_graph_json(payload, filename, resolved_dataset_id)
         if shape == "sections":

@@ -116,7 +116,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               onClick={() => setMode("linked")}
             >
               <Layers size={13} />
-              <span>Linked Master + Event (GS1)</span>
+              <span>Linked Entities + Activity Events</span>
             </button>
             <button
               type="button"
@@ -125,7 +125,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               onClick={() => setMode("combined")}
             >
               <FileSpreadsheet size={13} />
-              <span>Single Combined File</span>
+              <span>Single File / EPCIS Upload</span>
             </button>
           </div>
 
@@ -147,7 +147,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                     ref={masterRef}
                     type="file"
                     multiple
-                    accept=".csv,.xlsx,.xls,.json,.jsonl"
+                    accept=".csv,.xlsx,.xls,.json,.jsonl,.jsonld"
                     style={{ display: "none" }}
                     onChange={(e) =>
                       setMasterFiles(Array.from(e.target.files ?? []))
@@ -156,13 +156,13 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                   <FileSpreadsheet size={20} color="var(--node-facility)" />
                   <div style={{ marginTop: 6, fontSize: 12, fontWeight: 600 }}>
                     {masterFiles.length > 0
-                      ? `${masterFiles.length} Master file(s)`
-                      : "1. Master Data"}
+                      ? `${masterFiles.length} Entity file(s)`
+                      : "1. Partners, Sites & Products"}
                   </div>
                   <div style={{ marginTop: 3, fontSize: 11, color: "var(--text-muted)" }}>
                     {masterFiles.length > 0
                       ? masterFiles.map((f) => f.name).join(", ")
-                      : "CSV / Excel / JSON (entities, sites, products)"}
+                      : "CSV / Excel / JSON (suppliers, sites, SKUs)"}
                   </div>
                 </div>
 
@@ -181,7 +181,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                     ref={eventRef}
                     type="file"
                     multiple
-                    accept=".csv,.xlsx,.xls,.json,.jsonl"
+                    accept=".csv,.xlsx,.xls,.json,.jsonl,.jsonld"
                     style={{ display: "none" }}
                     onChange={(e) =>
                       setEventFiles(Array.from(e.target.files ?? []))
@@ -191,12 +191,12 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                   <div style={{ marginTop: 6, fontSize: 12, fontWeight: 600 }}>
                     {eventFiles.length > 0
                       ? `${eventFiles.length} Event file(s)`
-                      : "2. Event Data (GS1)"}
+                      : "2. Activity & EPCIS Events"}
                   </div>
                   <div style={{ marginTop: 3, fontSize: 11, color: "var(--text-muted)" }}>
                     {eventFiles.length > 0
                       ? eventFiles.map((f) => f.name).join(", ")
-                      : "CSV / Excel / JSON (events, orders, shipments)"}
+                      : "CSV / Excel / JSON / EPCIS 2.0 (.jsonld)"}
                   </div>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               <input
                 ref={combinedRef}
                 type="file"
-                accept=".csv,.xlsx,.xls,.json,.jsonl"
+                accept=".csv,.xlsx,.xls,.json,.jsonl,.jsonld"
                 style={{ display: "none" }}
                 onChange={(e) => setCombinedFile(e.target.files?.[0] ?? null)}
               />
@@ -240,7 +240,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
               <div style={{ marginTop: 8, fontSize: 13, fontWeight: 500 }}>
                 {combinedFile
                   ? combinedFile.name
-                  : "Click or drop a .csv, .xlsx, .json, or .jsonl file"}
+                  : "Click or drop a .csv, .xlsx, .json, .jsonld, or .jsonl file"}
               </div>
               <div style={{ marginTop: 4, fontSize: 11.5, color: "var(--text-muted)" }}>
                 Incomplete rows are accepted and flagged in the Gap Audit panel.
@@ -328,7 +328,7 @@ export function UploadModal({ onClose, onSuccess }: UploadModalProps) {
                 disabled={loading}
                 onClick={() => handleSeed("laptop_gs1_linked")}
               >
-                Load GS1 Laptop
+                Load Laptop Chain
               </button>
               <button
                 type="button"

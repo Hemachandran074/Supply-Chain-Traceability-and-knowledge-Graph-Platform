@@ -13,6 +13,7 @@ import type {
   GraphStats,
 } from "../domain/types";
 import { NODE_META } from "../domain/types";
+import { formatOperationalNodeLabel } from "../domain/operationalLabels";
 
 interface AuditPanelProps {
   nodes: GraphNode[];
@@ -127,11 +128,11 @@ export function AuditPanel({
       <div className="audit-kpi-strip">
         <div className="audit-kpi">
           <span className="audit-kpi-val">{stats?.master_count ?? masterNodes.length}</span>
-          <span className="audit-kpi-label">Master</span>
+          <span className="audit-kpi-label">Entities</span>
         </div>
         <div className="audit-kpi">
           <span className="audit-kpi-val">{stats?.event_count ?? eventRows.length}</span>
-          <span className="audit-kpi-label">Events</span>
+          <span className="audit-kpi-label">Operations</span>
         </div>
         <div className="audit-kpi">
           <span className="audit-kpi-val">{stats?.mapped_facility_count ?? 0}</span>
@@ -159,7 +160,7 @@ export function AuditPanel({
             onClick={() => setTab("gaps")}
           >
             <AlertTriangle size={12} color="var(--state-inferred)" />
-            <span>Missing Gaps ({gaps.length})</span>
+            <span>Visibility Gaps ({gaps.length})</span>
           </button>
           <button
             type="button"
@@ -167,7 +168,7 @@ export function AuditPanel({
             onClick={() => setTab("events")}
           >
             <Layers size={12} color="var(--node-activity)" />
-            <span>GS1 Events ({eventRows.length})</span>
+            <span>Operations Log ({eventRows.length})</span>
           </button>
           <button
             type="button"
@@ -175,7 +176,7 @@ export function AuditPanel({
             onClick={() => setTab("master")}
           >
             <Database size={12} color="var(--node-facility)" />
-            <span>Master ({masterNodes.length})</span>
+            <span>Network Registry ({masterNodes.length})</span>
           </button>
         </div>
       </div>
@@ -187,10 +188,10 @@ export function AuditPanel({
               <div className="section-card" style={{ textAlign: "center", padding: 20 }}>
                 <CheckCircle2 size={22} color="var(--state-verified)" />
                 <div style={{ marginTop: 8, fontSize: 13, fontWeight: 600 }}>
-                  No Missing Dimensions Detected
+                  Full Operational Visibility Verified
                 </div>
                 <div style={{ marginTop: 4, fontSize: 12, color: "var(--text-muted)" }}>
-                  All visible master facilities and GS1 events have complete coordinates, timestamps, and actors.
+                  All visible facilities, partners, and operational events have complete locations, timestamps, and actors.
                 </div>
               </div>
             ) : (
@@ -252,14 +253,14 @@ export function AuditPanel({
                     gap: 8,
                   }}
                 >
-                  <span className="connection-name">{node.label}</span>
+                  <span className="connection-name">{formatOperationalNodeLabel(node)}</span>
                   <span className="pill-badge">{why}</span>
                 </div>
                 <div className="gs1-mini-grid">
-                  <span><strong>What:</strong> {what}</span>
-                  <span><strong>Where:</strong> {where}</span>
-                  <span><strong>When:</strong> {when}</span>
-                  <span><strong>Who:</strong> {who}</span>
+                  <span><strong>Item:</strong> {what}</span>
+                  <span><strong>Site:</strong> {where}</span>
+                  <span><strong>Date:</strong> {when}</span>
+                  <span><strong>Partner:</strong> {who}</span>
                 </div>
               </button>
             ))}
@@ -280,7 +281,7 @@ export function AuditPanel({
                     className="dot"
                     style={{ backgroundColor: NODE_META[n.node_type].color }}
                   />
-                  <span className="connection-name">{n.label}</span>
+                  <span className="connection-name">{formatOperationalNodeLabel(n)}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {(n.node_type === "Facility" || n.coordinates !== null) && (

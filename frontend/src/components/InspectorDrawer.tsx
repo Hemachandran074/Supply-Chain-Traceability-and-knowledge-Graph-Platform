@@ -7,6 +7,8 @@ import {
   ArrowUpLeft,
   Building2,
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
   Factory,
   GitBranch,
@@ -25,6 +27,14 @@ import type {
   TraceResponse,
 } from "../domain/types";
 import { NODE_META } from "../domain/types";
+import {
+  formatNodeRoleLabel,
+  formatOperationalEdgeLabel,
+  formatOperationalNodeLabel,
+  formatPropertyKey,
+  formatPropertyValue,
+  splitOperationalAndEpcisProperties,
+} from "../domain/operationalLabels";
 
 interface InspectorDrawerProps {
   selected: SelectedEntity;
@@ -80,6 +90,7 @@ export function InspectorDrawer({
   onClearTrace,
 }: InspectorDrawerProps) {
   const [copied, setCopied] = useState(false);
+  const [standardsOpen, setStandardsOpen] = useState(false);
 
   const entity = selected.kind === "node" ? selected.node : selected.edge;
   const prov = entity.provenance;
@@ -114,9 +125,8 @@ export function InspectorDrawer({
           })
       : [];
 
-  const propertyEntries = Object.entries(entity.properties).filter(
-    ([, v]) => v !== null && v !== undefined && v !== "",
-  );
+  const { operational: operationalEntries, epcisStandards: standardsEntries } =
+    splitOperationalAndEpcisProperties(entity.properties);
 
   const badgeColor =
     selected.kind === "node"
@@ -150,15 +160,13 @@ export function InspectorDrawer({
           <div>
             <h2 className="drawer-title">
               {selected.kind === "node"
-                ? selected.node.label
-                : selected.edge.label ?? selected.edge.edge_type}
+                ? formatOperationalNodeLabel(selected.node)
+                : formatOperationalEdgeLabel(selected.edge)}
             </h2>
             <p className="drawer-subtitle">
               {selected.kind === "node"
-                ? selected.node.activity_type
-                  ? `${NODE_META[selected.node.node_type].label} · ${selected.node.activity_type}`
-                  : NODE_META[selected.node.node_type].label
-                : `Relationship · ${selected.edge.edge_type}`}
+                ? formatNodeRoleLabel(selected.node)
+                : "Supply Chain Relationship"}
             </p>
           </div>
         </div>
@@ -214,91 +222,69 @@ export function InspectorDrawer({
             </div>
           )}
 
-        {/* GS1 Context Summary for ActivityEvent nodes */}
+        {/* Operational Event Summary for ActivityEvent nodes */}
         {selected.kind === "node" && selected.node.node_type === "ActivityEvent" && (
           <div className="section-card">
             <div className="section-label">
-              <span>GS1 Event Dimensions</span>
+              <span>Operational Event Summary</span>
             </div>
             <div className="prop-row">
-              <span className="prop-key">Why (Activity)</span>
+              <span className="prop-key">Stage</span>
               <span className="prop-val">
-                {selected.node.activity_type ?? "Missing"}
+                {selected.node.activity_type ?? "Unclassified"}
               </span>
             </div>
             <div className="prop-row">
-              <span className="prop-key">When</span>
+              <span className="prop-key">Timestamp</span>
               <span className="prop-val">
-                {String(selected.node.properties.timestamp ?? "Missing timestamp")}
+                {String(selected.node.properties.timestamp ?? "Not recorded")}
               </span>
             </div>
             <div className="prop-row">
-              <span className="prop-key">Where</span>
+              <span className="prop-key">Site / Facility</span>
               <span className="prop-val">
-                {connections.find((c) => c.edge.edge_type === "OCCURRED_AT")?.peer
-                  ?.label ??
-                  (typeof selected.node.properties.gs1_where === "string"
-                    ? selected.node.properties.gs1_where
-                    : String(
-                        connections.find((c) => c.edge.edge_type === "PERFORMED_BY")
-                          ?.peer?.properties.location_name ??
-                          connections.find((c) => c.edge.edge_type === "PERFORMED_BY")
-                            ?.peer?.properties.city ??
-                          "Missing location",
-                      ))}
+                {(() => {
+                  const occPeer = connections.find(
+                    (c) => c.edge.edge_type === "OCCURRED_AT",
+                  )?.peer;
+                  if (occPeer) return formatOperationalNodeLabel(occPeer);
+                  if (typeof selected.node.properties.gs1_where === "string") {
+                    return selected.node.properties.gs1_where;
+                  }
+                  const perfPeer = connections.find(
+                    (c) => c.edge.edge_type === "PERFORMED_BY",
+                  )?.peer;
+                  return String(
+                    perfPeer?.properties.location_name ??
+                      perfPeer?.properties.city ??
+                      "Location unspecified",
+                  );
+                })()}
               </span>
             </div>
             <div className="prop-row">
-              <span className="prop-key">Who</span>
+              <span className="prop-key">Operating Partner</span>
               <span className="prop-val">
-                {connections.find((c) => c.edge.edge_type === "PERFORMED_BY")?.peer
-                  ?.label ?? "Missing organization"}
+                {(() => {
+                  const orgPeer = connections.find(
+                    (c) => c.edge.edge_type === "PERFORMED_BY",
+                  )?.peer;
+                  return orgPeer
+                    ? formatOperationalNodeLabel(orgPeer)
+                    : "Partner unspecified";
+                })()}
               </span>
             </div>
+            {Boolean(selected.node.properties.sensor_readings) && (
+              <div className="prop-row">
+                <span className="prop-key">Telemetry</span>
+                <span className="prop-val">
+                  {String(selected.node.properties.sensor_readings)}
+                </span>
+              </div>
+            )}
           </div>
         )}
-
-        {/* Technical Identifier & Source */}
-        <div className="section-card">
-          <div className="section-label">
-            <span>Technical Identifier</span>
-            <button
-              type="button"
-              className="btn"
-              style={{ height: 22, padding: "0 7px", fontSize: 11 }}
-              onClick={handleCopyId}
-            >
-              {copied ? <Check size={11} /> : <Copy size={11} />}
-              <span>{copied ? "Copied" : "Copy"}</span>
-            </button>
-          </div>
-          <div className="mono-box">{entity.id}</div>
-          <div
-            style={{
-              marginTop: 8,
-              fontSize: 11.5,
-              color: "var(--text-muted)",
-              display: "flex",
-              justifyContent: "space-between",
-              gap: 8,
-            }}
-          >
-            <span>Source: {prov.source ?? "Unspecified"}</span>
-            {prov.source_row ? <span>Row #{prov.source_row}</span> : null}
-          </div>
-          {prov.notes && (
-            <p
-              style={{
-                margin: "8px 0 0",
-                fontSize: 11.5,
-                color: "var(--text-secondary)",
-                lineHeight: 1.45,
-              }}
-            >
-              {prov.notes}
-            </p>
-          )}
-        </div>
 
         {/* Traceability Actions (when a node is selected) */}
         {selected.kind === "node" && (
@@ -360,20 +346,20 @@ export function InspectorDrawer({
           </div>
         )}
 
-        {/* Properties */}
+        {/* Operational Attributes */}
         <div className="section-card">
           <div className="section-label">
-            <span>Properties ({propertyEntries.length})</span>
+            <span>Operational Attributes ({operationalEntries.length})</span>
           </div>
-          {propertyEntries.length === 0 ? (
+          {operationalEntries.length === 0 ? (
             <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-              No extra attributes recorded.
+              No extra operational attributes recorded.
             </div>
           ) : (
-            propertyEntries.map(([key, value]) => (
+            operationalEntries.map(([key, value]) => (
               <div key={key} className="prop-row">
-                <span className="prop-key">{key}</span>
-                <span className="prop-val">{String(value)}</span>
+                <span className="prop-key">{formatPropertyKey(key)}</span>
+                <span className="prop-val">{formatPropertyValue(key, value)}</span>
               </div>
             ))
           )}
@@ -383,7 +369,7 @@ export function InspectorDrawer({
         {selected.kind === "node" && (
           <div className="section-card">
             <div className="section-label">
-              <span>Connections ({connections.length})</span>
+              <span>Supply Chain Links ({connections.length})</span>
             </div>
             {connections.length === 0 ? (
               <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
@@ -413,15 +399,103 @@ export function InspectorDrawer({
                       />
                     )}
                     <span className="connection-name">
-                      {peer ? peer.label : isOutgoing ? edge.target_id : edge.source_id}
+                      {peer
+                        ? formatOperationalNodeLabel(peer)
+                        : isOutgoing
+                          ? edge.target_id
+                          : edge.source_id}
                     </span>
                   </div>
-                  <span className="connection-rel">{edge.edge_type}</span>
+                  <span className="connection-rel">
+                    {formatOperationalEdgeLabel(edge)}
+                  </span>
                 </button>
               ))
             )}
           </div>
         )}
+
+        {/* Collapsible EPCIS & Technical Standards Metadata (Preserved Underneath) */}
+        <div className="section-card">
+          <button
+            type="button"
+            className="section-label"
+            style={{
+              width: "100%",
+              background: "transparent",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+              marginBottom: standardsOpen ? 8 : 0,
+            }}
+            onClick={() => setStandardsOpen((v) => !v)}
+            aria-expanded={standardsOpen}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+              {standardsOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+              EPCIS &amp; Technical Standards ({standardsEntries.length + 1})
+            </span>
+          </button>
+
+          {standardsOpen && (
+            <>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 6,
+                  fontSize: 11,
+                  color: "var(--text-muted)",
+                }}
+              >
+                <span>Canonical Graph / EPC Identifier</span>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ height: 22, padding: "0 7px", fontSize: 11 }}
+                  onClick={handleCopyId}
+                >
+                  {copied ? <Check size={11} /> : <Copy size={11} />}
+                  <span>{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+              <div className="mono-box">{entity.id}</div>
+              <div
+                style={{
+                  marginTop: 8,
+                  marginBottom: 8,
+                  fontSize: 11.5,
+                  color: "var(--text-muted)",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 8,
+                }}
+              >
+                <span>Source: {prov.source ?? "Unspecified"}</span>
+                {prov.source_row ? <span>Row #{prov.source_row}</span> : null}
+              </div>
+              {prov.notes && (
+                <p
+                  style={{
+                    margin: "0 0 8px",
+                    fontSize: 11.5,
+                    color: "var(--text-secondary)",
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {prov.notes}
+                </p>
+              )}
+              {standardsEntries.map(([key, value]) => (
+                <div key={key} className="prop-row">
+                  <span className="prop-key">{formatPropertyKey(key)}</span>
+                  <span className="prop-val">{String(value)}</span>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
 
         {/* Edge endpoints quick jump */}
         {selected.kind === "edge" && (
@@ -446,11 +520,11 @@ export function InspectorDrawer({
                       <ArrowDownRight size={13} color="var(--accent-primary)" />
                     )}
                     <span className="connection-name">
-                      {endpoint ? endpoint.label : id}
+                      {endpoint ? formatOperationalNodeLabel(endpoint) : id}
                     </span>
                   </div>
                   <span className="connection-rel">
-                    {idx === 0 ? "SOURCE" : "TARGET"}
+                    {idx === 0 ? "Origin" : "Destination"}
                   </span>
                 </button>
               );

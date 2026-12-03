@@ -1,5 +1,5 @@
 {
-  "schema_retrieved_at": "2026-12-02T15:59:31.947330+00:00",
+  "schema_retrieved_at": "2026-12-03T06:29:01.572044+00:00",
   "database": "3d1ffc1d",
   "neo4j_version": "5.27-aura",
   "cypher_versions": [

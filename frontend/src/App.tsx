@@ -245,8 +245,9 @@ export function App() {
               <Upload size={28} color="var(--accent-primary)" />
               <h2>No Supply Chain Data Loaded</h2>
               <p>
-                Upload linked Master Data + GS1 Event Data (CSV/Excel) or load
-                the sample dataset to trace entities and audit missing gaps.
+                Upload linked Entity &amp; Activity datasets (CSV, Excel, JSON) or
+                GS1 EPCIS 2.0 (.jsonld) files to map operational visibility across
+                your network.
               </p>
               <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
                 <button
@@ -261,7 +262,7 @@ export function App() {
                   className="btn btn-surface"
                   onClick={() => void handleQuickSeed()}
                 >
-                  Load GS1 Sample
+                  Load Laptop Chain Sample
                 </button>
               </div>
             </div>
@@ -343,7 +344,7 @@ export function App() {
         }}
       />
 
-      {/* Left-side Floating GS1 Traceability & Missing Data Gaps Panel */}
+      {/* Left-side Floating Operational Visibility & Gap Audit Panel */}
       {auditOpen && (
         <AuditPanel
           nodes={visibleGraph.nodes}

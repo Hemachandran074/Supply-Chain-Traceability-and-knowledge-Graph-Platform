@@ -139,7 +139,8 @@ def parse_master_data_file(
     """Parse Master Data (CSV, Excel, or JSON) into canonical Organizations, Facilities, Materials, Products."""
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "master-dataset")
     ext = Path(filename).suffix.lower()
-    if ext in {".json", ".jsonl"}:
+    if ext in {".json", ".jsonl", ".jsonld"}:
+        from app.ingestion.epcis_parser import parse_epcis_json
         from app.ingestion.generic_mapper import (
             normalize_records_to_df,
             parse_generic_dataframe,
@@ -148,6 +149,13 @@ def parse_master_data_file(
         )
 
         shape, payload = parse_json_payload(content, filename)
+        if shape == "epcis":
+            return parse_epcis_json(
+                payload,
+                filename,
+                resolved_dataset_id,
+                compact_locations=False,
+            )
         if shape == "graph":
             return parse_generic_graph_json(payload, filename, resolved_dataset_id)
         if shape == "sections":
@@ -361,7 +369,8 @@ def parse_event_data_file(
     """
     resolved_dataset_id = _slugify(dataset_id or Path(filename).stem or "event-dataset")
     ext = Path(filename).suffix.lower()
-    if ext in {".json", ".jsonl"}:
+    if ext in {".json", ".jsonl", ".jsonld"}:
+        from app.ingestion.epcis_parser import parse_epcis_json
         from app.ingestion.generic_mapper import (
             normalize_records_to_df,
             parse_generic_dataframe,
@@ -370,6 +379,14 @@ def parse_event_data_file(
         )
 
         shape, payload = parse_json_payload(content, filename)
+        if shape == "epcis":
+            return parse_epcis_json(
+                payload,
+                filename,
+                resolved_dataset_id,
+                max_events=max_rows,
+                compact_locations=False,
+            )
         if shape == "graph":
             return parse_generic_graph_json(payload, filename, resolved_dataset_id)
         if shape == "sections":
@@ -810,6 +827,51 @@ def merge_parsed_bundles(
                     message=f"Skipped edge '{edge.id}' because endpoint '{edge.source_id}' or '{edge.target_id}' is not present.",
                 )
             )
+
+    # Link chronological EPCIS events uploaded across separate files when they share items/shipments
+    item_event_timeline: dict[str, list[tuple[str, str]]] = {}
+    for edge in valid_edges:
+        if edge.edge_type == EdgeType.FED_INTO:
+            src = nodes.get(edge.source_id)
+            tgt = nodes.get(edge.target_id)
+            if src and tgt and tgt.node_type == NodeType.ACTIVITY_EVENT and tgt.properties.get("epcis_event_type"):
+                ts = str(tgt.properties.get("timestamp") or "")
+                item_event_timeline.setdefault(src.id, []).append((ts, tgt.id))
+        elif edge.edge_type in {EdgeType.PRODUCES, EdgeType.USES_SHIPMENT}:
+            src = nodes.get(edge.source_id)
+            tgt = nodes.get(edge.target_id)
+            if src and tgt and src.node_type == NodeType.ACTIVITY_EVENT and src.properties.get("epcis_event_type"):
+                ts = str(src.properties.get("timestamp") or "")
+                item_event_timeline.setdefault(tgt.id, []).append((ts, src.id))
+
+    existing_edge_ids = {e.id for e in valid_edges}
+    for item_id, occs in item_event_timeline.items():
+        unique_occs = list({(ts, eid) for ts, eid in occs})
+        if len(unique_occs) < 2:
+            continue
+        ordered = sorted(unique_occs, key=lambda p: p[0])
+        for prev_p, next_p in zip(ordered, ordered[1:]):
+            if prev_p[1] == next_p[1]:
+                continue
+            eid = f"edge:next_stage:{prev_p[1]}->{next_p[1]}"
+            if eid not in existing_edge_ids:
+                existing_edge_ids.add(eid)
+                valid_edges.append(
+                    GraphEdge(
+                        id=eid,
+                        source_id=prev_p[1],
+                        target_id=next_p[1],
+                        edge_type=EdgeType.NEXT_STAGE,
+                        label=EdgeType.NEXT_STAGE.value,
+                        properties={"shared_entity": item_id},
+                        provenance=Provenance(
+                            dataset_id=_slugify(dataset_id),
+                            source="epcis-cross-file-continuity",
+                            confidence=ConfidenceLevel.INFERRED,
+                            completeness=CompletenessStatus.COMPLETE,
+                        ),
+                    )
+                )
 
     from app.ingestion.location_compactor import compact_location_nodes
 
